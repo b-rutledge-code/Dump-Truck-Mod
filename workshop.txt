@@ -1,8 +1,10 @@
 version=1
 id=3433311021
 title=Road Builder
+description=[b]Vanilla+[/b] road building for Knox County.
+description=Fill a dump truck with gravel and lay roads as you drive. Link your base to town, or cut a new route through the woods.
+description=
 description=[b]Supports Multiplayer[/b]
-description=Build gravel roads to connect your base to town or carve routes through the wilderness. Keep full engine power and normal traction with smooth edge blending, erosion prevention, and perfectly straight lines when you need them.
 description=
 description=[h2]What's New — 1.10.1[/h2]
 description=[b]Drive-under loading hopper[/b]
