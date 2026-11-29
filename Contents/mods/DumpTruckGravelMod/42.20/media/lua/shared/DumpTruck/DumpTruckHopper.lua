@@ -8,7 +8,6 @@ local DumpTruckHopper = {}
 -- Model tile (2, 3): south face of the +X, +Y column. slice world_col → (-3, +3).
 DumpTruckHopper.PANEL_DX = -3
 DumpTruckHopper.PANEL_DY = 3
-DumpTruckHopper.ANCHOR = "loading_hopper_0"
 DumpTruckHopper.BAG = "Base.Gravelbag"
 DumpTruckHopper.BAG_WEIGHT = 2.0
 -- Three full beds. A bed is 400 capacity / 2 weight per bag.
@@ -58,15 +57,8 @@ local function spriteName(obj)
     return spr:getName()
 end
 
--- Anchor sprite: the mesh stamp's loading_hopper_0, or the flood stamp's invisible
--- tile (DumpTruck.Hopper2dAnchorSprite, set by shared LoadingHopper2dCells.lua).
+-- Flood-stamp invisible anchor (DumpTruck.Hopper2dAnchorSprite from LoadingHopper2dCells.lua).
 local function isAnchorName(name)
-    if name == nil then
-        return false
-    end
-    if name == DumpTruckHopper.ANCHOR then
-        return true
-    end
     return DumpTruck ~= nil and name == DumpTruck.Hopper2dAnchorSprite
 end
 
@@ -367,7 +359,7 @@ local function squareHasHopperPiece(square)
     local objs = square:getObjects()
     for i = 0, objs:size() - 1 do
         local name = spriteName(objs:get(i))
-        if name ~= nil and (string.sub(name, 1, 15) == "loading_hopper_" or string.sub(name, 1, 10) == "hopper_2d_") then
+        if name ~= nil and string.sub(name, 1, 10) == "hopper_2d_" then
             return true
         end
     end
