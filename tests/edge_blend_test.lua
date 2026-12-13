@@ -248,13 +248,21 @@ at(10, 9).floor.sprite = getSprite(Constants.POURABLE_BY_FLOOR_TYPE.sand.sprite)
 Overlays.addEdgeBlends(besideBeach, at(10, 11))
 equals(blendDirection(besideBeach), "NORTH", "unstamped sand is terrain, so the road blends against it")
 
--- Stamp that same neighbour and it becomes road: nothing to blend against any more
+-- Stamp that neighbour as a different material: still terrain to feather against
 newWorld()
 local besideSandRoad = paveGravel(10, 10)
 paveGravel(10, 11)
 pave(10, 9, "sand")
 Overlays.addEdgeBlends(besideSandRoad, at(10, 11))
-equals(blendDirection(besideSandRoad), nil, "a stamped sand road is not terrain to blend against")
+equals(blendDirection(besideSandRoad), "NORTH", "stamped sand beside gravel is a material edge to blend")
+
+-- Same-material neighbour: no blend on that face
+newWorld()
+local besideGravelRoad = paveGravel(10, 10)
+paveGravel(10, 11)
+paveGravel(10, 9)
+Overlays.addEdgeBlends(besideGravelRoad, at(10, 11))
+equals(blendDirection(besideGravelRoad), nil, "same-material gravel neighbour is not terrain to blend against")
 
 -- A dirt road wears the very sprite this world uses for grass
 newWorld()
@@ -318,6 +326,44 @@ Overlays.placeEdgeBlend(seam, eastStale)
 equalsDirs(seam, { "WEST", "EAST" }, "seam starts with outward and inward blends")
 Overlays.removeEdgeBlendsBetweenPourableSquares(seam)
 equalsDirs(seam, { "WEST" }, "stale east blend cleaned; west outward blend kept")
+
+-- Gap filler paint: gravel floor + triangle attach (offset 1-4 in the grass row)
+local function paveGapFiller(x, y, triangleOffset)
+    local square = paveGravel(x, y)
+    local triangle = Classify.getSpriteForOffset(GRASS, triangleOffset)
+    table.insert(square:getFloor().attached, triangle)
+    local overlay = classifySquare(square)
+    check(overlay ~= nil and overlay.type == Constants.TILE_TYPES.GAP_FILLER,
+        "paveGapFiller (" .. x .. "," .. y .. ") classifies as gap filler")
+    return square
+end
+
+-- Blend facing a gap filler is stale; blend facing open terrain is kept
+newWorld()
+local arm = paveGravel(10, 10)
+paveGravel(10, 9)
+local southIntoTerrain = Overlays.getEdgeBlendSprite("SOUTH", GRASS)
+local eastIntoFiller = Overlays.getEdgeBlendSprite("EAST", GRASS)
+Overlays.placeEdgeBlend(arm, southIntoTerrain)
+Overlays.placeEdgeBlend(arm, eastIntoFiller)
+equalsDirs(arm, { "SOUTH", "EAST" }, "arm starts with south (terrain) and east (will be filler) blends")
+paveGapFiller(11, 10, 2)
+-- Cleanup from the arm: east faces the filler, south still faces grass
+Overlays.removeOppositeEdgeBlends(arm)
+check(hasBlendDirection(arm, "SOUTH"), "cleanup from arm: south blend into terrain kept")
+check(not hasBlendDirection(arm, "EAST"), "cleanup from arm: east blend into gap filler removed")
+
+-- Same rule when cleanup runs from the filler (placeGapFiller's path)
+newWorld()
+local armFromFiller = paveGravel(10, 10)
+paveGravel(9, 10)
+local southBlend = Overlays.getEdgeBlendSprite("SOUTH", GRASS)
+Overlays.placeEdgeBlend(armFromFiller, southBlend)
+check(hasBlendDirection(armFromFiller, "SOUTH"), "setup: arm has south blend into grass")
+local filler = paveGapFiller(10, 11, 2)
+Overlays.removeOppositeEdgeBlends(filler)
+check(not hasBlendDirection(armFromFiller, "SOUTH"),
+    "cleanup from filler: arm's south blend into the filler removed")
 
 -- Full clear still empties every attached sprite
 newWorld()

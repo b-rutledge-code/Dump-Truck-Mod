@@ -4,8 +4,7 @@
     This file adds the dump truck to various vehicle spawn zones in the game.
     Uses OnGameBoot event so VehicleZoneDistribution exists when we modify it.
     
-    Zone names verified against reference/general/vehicle-zone-distribution.md
-    and game VehicleType (zoneName lowercased in getRandomVehicleType).
+    Zone names follow vanilla VehicleZoneDistribution (zoneName lowercased in getRandomVehicleType).
     
     Spawn Rates:
     - Trades: 20% (construction and trade areas)

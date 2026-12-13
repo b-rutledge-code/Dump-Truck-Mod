@@ -237,6 +237,32 @@ end
     Clears stale-direction blends on this square that border gravel neighbors
     Clears stale-direction blends on gravel neighbors that border this square
 ]]
+-- Same continuous surface as `square` (full road, same pour material). Different
+-- materials stay "terrain" for blend placement and corner pockets. Gap fillers are
+-- not full road here — placement must not treat them as a solid face to blend onto.
+local function isSameMaterialRoad(square, neighbor)
+    if not neighbor or not DumpTruckCore.isFullRoadFloor(neighbor) then
+        return false
+    end
+    local a = DumpTruckCore.getPouredMaterial(square)
+    local b = DumpTruckCore.getPouredMaterial(neighbor)
+    return a ~= nil and a == b
+end
+
+-- Full road or gap filler of the same material. Used only for blend *cleanup*:
+-- a blend that faces a same-material gap filler is stale (the corner is filled).
+local function isSameMaterialRoadSurface(square, neighbor)
+    if not neighbor then
+        return false
+    end
+    local overlay = DumpTruckCore.classifySquare(neighbor)
+    if not overlay then
+        return false
+    end
+    local a = DumpTruckCore.getPouredMaterial(square)
+    return a ~= nil and overlay.material == a
+end
+
 function DumpTruckOverlays.removeOppositeEdgeBlends(square)
     if not square then 
         return 
@@ -244,21 +270,22 @@ function DumpTruckOverlays.removeOppositeEdgeBlends(square)
 
     local neighbors = getNeighborsByDirection(square)
 
-    -- Check MY blends on edges shared with neighbors
+    -- Check MY blends on edges shared with neighbors (including gap fillers)
     local neighborIsGravel = {}
     for _, direction in ipairs(CARDINAL_DIRECTIONS) do
         local neighbor = neighbors[direction]
-        neighborIsGravel[direction] = neighbor ~= nil and DumpTruckCore.isPouredRoad(neighbor)
+        neighborIsGravel[direction] = isSameMaterialRoadSurface(square, neighbor)
     end
 
     removeStaleEdgeBlends(square, neighborIsGravel)
 
-    -- Check NEIGHBOR blends on the edge they share with me
-    local squareIsGravel = DumpTruckCore.isPouredRoad(square)
+    -- Check NEIGHBOR blends on the edge they share with me. When `square` is a
+    -- newly placed gap filler, this strips arm-tile blends that still point into it.
+    local squareIsSurface = DumpTruckCore.classifySquare(square) ~= nil
     for _, direction in ipairs(CARDINAL_DIRECTIONS) do
         local neighbor = neighbors[direction]
-        if neighbor and DumpTruckCore.isPouredRoad(neighbor) then
-            local sharedEdgeIsGravel = { [OPPOSITE_DIRECTION[direction]] = squareIsGravel }
+        if isSameMaterialRoadSurface(square, neighbor) then
+            local sharedEdgeIsGravel = { [OPPOSITE_DIRECTION[direction]] = squareIsSurface }
             removeStaleEdgeBlends(neighbor, sharedEdgeIsGravel)
         end
     end
@@ -322,14 +349,29 @@ function DumpTruckOverlays.placeGapFiller(nonGravelSquare, triangleOffset, mater
     if not pourable then
         return false
     end
-    
-    -- Check if already has gravel (don't overwrite)
-    if DumpTruckCore.isPouredRoad(nonGravelSquare) then
-        return false
+
+    -- Same-material road or an existing gap filler is already this surface — leave it.
+    -- A different material (dozer/vanilla dirt with pouredFloor) is still a pocket we
+    -- may cut a triangle into; checkForCornerPattern allows those too.
+    local existing = DumpTruckCore.classifySquare(nonGravelSquare)
+    if existing then
+        if existing.type == DumpTruckConstants.TILE_TYPES.GAP_FILLER then
+            return false
+        end
+        if existing.material == material then
+            return false
+        end
     end
-    
-    -- Get the natural terrain sprite from the square
+
+    -- Triangle art comes from a blends_natural base tile. Dirt/sand roads wear those;
+    -- if the pocket is unmarked ground, read the floor sprite the same way.
     local naturalTerrainSprite = DumpTruckOverlays.getBlendNaturalSprite(nonGravelSquare)
+    if not naturalTerrainSprite and existing and existing.material then
+        local existingPourable = DumpTruckConstants.POURABLE_BY_FLOOR_TYPE[existing.material]
+        if existingPourable and DumpTruckOverlayClassify.isBaseTerrainSprite(existingPourable.sprite) then
+            naturalTerrainSprite = existingPourable.sprite
+        end
+    end
     if not naturalTerrainSprite then
         return false
     end
@@ -341,7 +383,7 @@ function DumpTruckOverlays.placeGapFiller(nonGravelSquare, triangleOffset, mater
     end
     
     -- Save the ground as it was, floor sprite plus its own attachments, for the shovel
-    local shovelledSprites = DumpTruckCore.getRestoreSpriteNames(nonGravelSquare)
+    local shovelledSprites = DumpTruckCore.getShovelledSpritesForPour(nonGravelSquare)
     
     -- Place the road floor (now it's a road square for shoveling)
     local newFloor = nonGravelSquare:addFloor(pourable.sprite)
@@ -444,7 +486,7 @@ function DumpTruckOverlays.convertFullRoadToGapFiller(roadSquare, triangleOffset
     end
     floorModData.shovelledSprites = carriedStamp
     -- Server only: a client floor object has no id the server can resolve, and the unread
-    -- payload desyncs the stream. See docs/bugs.md and multiplayer-architecture.
+    -- payload desyncs the stream. See docs/bugs.md.
     if isServer() then
         newFloor:transmitModData()
     end
@@ -565,8 +607,22 @@ end
 ]]
 local function blendTowards(square, direction)
     local sideSquare = getNeighbour(square, direction)
-    if not sideSquare or DumpTruckCore.isPouredRoad(sideSquare) then
+    if not sideSquare then
         return false
+    end
+
+    -- Same-material full road (and gap fillers) are part of this surface — no blend.
+    -- A different material (DumpTruck dirt/sand, or dozer scrape stamped pouredFloor=dirt)
+    -- is still terrain to feather against: its floor sprite is a blends_natural base tile.
+    if DumpTruckCore.isPouredRoad(sideSquare) then
+        if not DumpTruckCore.isFullRoadFloor(sideSquare) then
+            return false
+        end
+        local sideMat = DumpTruckCore.getPouredMaterial(sideSquare)
+        local myMat = DumpTruckCore.getPouredMaterial(square)
+        if sideMat and myMat and sideMat == myMat then
+            return false
+        end
     end
 
     local terrain = DumpTruckOverlays.getBlendNaturalSprite(sideSquare)
@@ -659,44 +715,47 @@ function DumpTruckOverlays.checkForCornerPattern(gravelSquare)
 
     for _, check in ipairs(adjacentChecks) do
         local adjacentSquare = check.square
-        if adjacentSquare and not DumpTruckCore.isPouredRoad(adjacentSquare) then
-            
-            -- Found a non-gravel square, check its other adjacent squares
-            local otherAdjacentChecks = {
-                {square = adjacentSquare:getN(), dir = "NORTH"},
-                {square = adjacentSquare:getS(), dir = "SOUTH"},
-                {square = adjacentSquare:getE(), dir = "EAST"},
-                {square = adjacentSquare:getW(), dir = "WEST"}
-            }
+        -- Pocket = not a continuation of this road. Natural ground and other materials
+        -- (e.g. dozer/vanilla dirt with pouredFloor) are fair game; same-material road
+        -- and existing gap fillers are not.
+        if not adjacentSquare or isSameMaterialRoad(gravelSquare, adjacentSquare) then
+            -- Solid continuation of this road — not a pocket
+        else
+            local pocketOverlay = DumpTruckCore.classifySquare(adjacentSquare)
+            if pocketOverlay and pocketOverlay.type == DumpTruckConstants.TILE_TYPES.GAP_FILLER then
+                -- Already filled
+            else
+                -- Pocket candidate (natural ground or a different material). Look for the
+                -- other same-material arm that closes an L with gravelSquare.
+                local otherAdjacentChecks = {
+                    {square = adjacentSquare:getN(), dir = "NORTH"},
+                    {square = adjacentSquare:getS(), dir = "SOUTH"},
+                    {square = adjacentSquare:getE(), dir = "EAST"},
+                    {square = adjacentSquare:getW(), dir = "WEST"}
+                }
 
-            local gravelCount = 0
-            local gravelDirections = {}
+                local gravelCount = 0
+                local gravelDirections = {}
 
-            -- First add the direction FROM the grass square TO the original gravel square
-            -- This is the opposite of how we found the grass square
-            table.insert(gravelDirections, check.opposite)
+                -- Direction FROM the pocket TO the original road square
+                table.insert(gravelDirections, check.opposite)
 
-            -- Then check other adjacent squares from the grass square's perspective
-            for _, otherCheck in ipairs(otherAdjacentChecks) do
-                -- Skip the direction that points back to our original gravel square
-                if otherCheck.dir ~= check.opposite then
-                    if otherCheck.square and DumpTruckCore.isFullRoadFloor(otherCheck.square) then
-                        gravelCount = gravelCount + 1
-                        table.insert(gravelDirections, otherCheck.dir)
+                for _, otherCheck in ipairs(otherAdjacentChecks) do
+                    if otherCheck.dir ~= check.opposite then
+                        if otherCheck.square and isSameMaterialRoad(gravelSquare, otherCheck.square) then
+                            gravelCount = gravelCount + 1
+                            table.insert(gravelDirections, otherCheck.dir)
+                        end
                     end
                 end
-            end
 
-            -- If we found exactly one other gravel floor square, we have a corner pattern
-            if gravelCount == 1 then
-                -- Look up the appropriate triangle offset in our mapping
-                for _, mapping in ipairs(DumpTruckConstants.ADJACENT_TO_BLEND_MAPPING) do
-                    local directions = mapping.adjacent_directions
-                    
-                    -- Check if our gravel directions match this mapping (order doesn't matter)
-                    if (gravelDirections[1] == directions[1] and gravelDirections[2] == directions[2]) or
-                       (gravelDirections[1] == directions[2] and gravelDirections[2] == directions[1]) then
-                        return adjacentSquare, mapping.triangle_offset, material
+                if gravelCount == 1 then
+                    for _, mapping in ipairs(DumpTruckConstants.ADJACENT_TO_BLEND_MAPPING) do
+                        local directions = mapping.adjacent_directions
+                        if (gravelDirections[1] == directions[1] and gravelDirections[2] == directions[2]) or
+                           (gravelDirections[1] == directions[2] and gravelDirections[2] == directions[1]) then
+                            return adjacentSquare, mapping.triangle_offset, material
+                        end
                     end
                 end
             end
@@ -745,7 +804,7 @@ local function healTriangleFaces(fillerSquare, triangleOffset, bandSet)
 
     for _, direction in ipairs(faces) do
         local faceSquare = getNeighbour(fillerSquare, direction)
-        if faceSquare and DumpTruckCore.isFullRoadFloor(faceSquare) then
+        if faceSquare and isSameMaterialRoad(fillerSquare, faceSquare) then
             local key = faceSquare:getX() .. "," .. faceSquare:getY() .. "," .. faceSquare:getZ()
             if not (bandSet and bandSet[key]) then
                 DumpTruckOverlays.convertFullRoadToGapFiller(faceSquare, oppositeOffset)
@@ -801,7 +860,7 @@ local function fillerKeepsItsArms(fillerSquare, triangleOffset)
 
     for _, direction in ipairs(arms) do
         local armSquare = getNeighbour(fillerSquare, direction)
-        if not armSquare or not DumpTruckCore.isFullRoadFloor(armSquare) then
+        if not armSquare or not isSameMaterialRoad(fillerSquare, armSquare) then
             return false
         end
     end

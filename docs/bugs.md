@@ -54,7 +54,7 @@
 
 **Problem:** In multiplayer, roads look correct while pouring and are littered with black voids after leaving the area and returning. The voids give no right-click menu. Edge blends along the same stretch are missing or patchy. Neither symptom occurs in singleplayer.
 
-**Not the older “Black Squares Bug.”** That one was `AddSpecialObject(overlay, 0)` shoving an overlay to object index 0 and breaking rendering while the floor object still existed (see Lessons Learned in `reference/general/multiplayer-architecture.md`). This bug is different: the square is **completely empty** (`getFloor()` nil, `getObjects():size()` 0). Same black look, different mechanism.
+**Not the older “Black Squares Bug.”** That one was `AddSpecialObject(overlay, 0)` shoving an overlay to object index 0 and breaking rendering while the floor object still existed. This bug is different: the square is **completely empty** (`getFloor()` nil, `getObjects():size()` 0). Same black look, different mechanism.
 
 **How we proved it (reuse if it recurs):**
 
@@ -75,7 +75,7 @@
 
 So placement and `transmitFloor` succeed; destruction is asynchronous in a sub-2s window. Client scan of the damaged stretch: `nilSquare=0`, `blankFloor=0`, dozens of `NO_FLOOR` with `objects=0` — original terrain gone too (`addFloor` remove half ran; the replacement did not survive on the server).
 
-**Root cause:** Clients called `transmitModData()` on floor objects they had placed locally. Object references are sent as a **position in the square’s object list**, not a stable id, so a client-placed floor often resolves to nothing on the server. `ObjectModDataPacket.parse` then logs and returns **without reading the modData payload**, leaving unread bytes on the wire; each `object is null` is paired with `INetworkPacket.logInconsistentPacket`. Engine detail: “Only the server may transmit modData for world objects” in `reference/general/multiplayer-architecture.md`.
+**Root cause:** Clients called `transmitModData()` on floor objects they had placed locally. Object references are sent as a **position in the square’s object list**, not a stable id, so a client-placed floor often resolves to nothing on the server. `ObjectModDataPacket.parse` then logs and returns **without reading the modData payload**, leaving unread bytes on the wire; each `object is null` is paired with `INetworkPacket.logInconsistentPacket`. Only the server may transmit modData for world objects.
 
 Only the server’s copy is damaged, which is why the road renders correctly until the client refetches the square, and why singleplayer is unaffected (no packets).
 

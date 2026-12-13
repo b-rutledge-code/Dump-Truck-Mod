@@ -73,15 +73,14 @@ local function applyFrame(anchor, plane, index)
     end
 end
 
-local function onTick()
+local function onPlayerUpdate(player)
     if isServer() then
         return
     end
-    local t = now()
-    local player = getPlayer()
-    if player == nil then
+    if player == nil or player ~= getPlayer() then
         return
     end
+    local t = now()
     local square = player:getCurrentSquare()
     if square == nil then
         return
@@ -143,4 +142,4 @@ local function onTick()
     end
 end
 
-Events.OnTick.Add(onTick)
+Events.OnPlayerUpdate.Add(onPlayerUpdate)

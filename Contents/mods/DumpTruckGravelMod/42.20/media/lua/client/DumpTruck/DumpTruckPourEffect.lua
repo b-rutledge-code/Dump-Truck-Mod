@@ -3,6 +3,7 @@ local DumpTruckConstants = require("DumpTruck/DumpTruckConstants")
 local DumpTruckPourEffect = {}
 
 local pending = {}
+local tickListening = false
 
 -- Squares whose pour has been scheduled but is not finished, keyed by coordinate.
 local pendingUntil = {}
@@ -13,6 +14,34 @@ end
 
 local function pourDurationMs()
     return DumpTruckConstants.POUR_STAGE_MS * #DumpTruckConstants.POUR_SPRITES
+end
+
+local function hasWork()
+    if #pending > 0 then
+        return true
+    end
+    for _ in pairs(pendingUntil) do
+        return true
+    end
+    return false
+end
+
+local onTick
+
+local function ensureTick()
+    if tickListening then
+        return
+    end
+    Events.OnTick.Add(onTick)
+    tickListening = true
+end
+
+local function stopTickIfIdle()
+    if not tickListening or hasWork() then
+        return
+    end
+    Events.OnTick.Remove(onTick)
+    tickListening = false
 end
 
 --[[
@@ -34,6 +63,7 @@ function DumpTruckPourEffect.schedulePlaceAndEffect(square, vehicle, pourable)
     local DumpTruck = require("DumpTruck/DumpTruckGravel")
 
     pendingUntil[keyFor(square)] = getTimestampMs() + pourDurationMs()
+    ensureTick()
 
     local sprites = DumpTruckConstants.POUR_SPRITES
     local firstSprite = sprites and sprites[1] and getSprite(sprites[1]) or nil
@@ -117,16 +147,20 @@ function DumpTruckPourEffect.scheduleDelayedReveal(square, oldFloorSpriteName)
         stage = numStages,
         nextSwapAt = now + totalDelay,
     })
+    ensureTick()
 end
 
-local function onTick()
+onTick = function()
     local now = getTimestampMs()
 
     for key, expiry in pairs(pendingUntil) do
         if now >= expiry then pendingUntil[key] = nil end
     end
 
-    if #pending == 0 then return end
+    if #pending == 0 then
+        stopTickIfIdle()
+        return
+    end
 
     local sprites = DumpTruckConstants.POUR_SPRITES
     local numStages = #sprites
@@ -156,8 +190,8 @@ local function onTick()
             end
         end
     end
-end
 
-Events.OnTick.Add(onTick)
+    stopTickIfIdle()
+end
 
 return DumpTruckPourEffect

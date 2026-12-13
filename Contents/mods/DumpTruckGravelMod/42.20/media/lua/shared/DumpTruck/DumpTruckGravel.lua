@@ -46,7 +46,7 @@ function DumpTruck.placeRoadFloorOnSquare(pourable, sq)
         floorModData.shovelled = nil  -- Clear shovelled flag (matches vanilla behavior)
         -- Server only: client floor objects have no resolvable id on the server; the
         -- ObjectModData null path leaves the payload unread and desyncs the stream,
-        -- which can destroy the square's floor. See docs/bugs.md and multiplayer-architecture.
+        -- which can destroy the square's floor. See docs/bugs.md.
         if isServer() then
             newFloor:transmitModData()
         end
@@ -1024,7 +1024,7 @@ Events.OnClientCommand.Add(function(module, command, player, args)
     end
 end)
 
-Events.OnTick.Add(function()
+Events.EveryOneMinute.Add(function()
     if not isServer() then
         return
     end

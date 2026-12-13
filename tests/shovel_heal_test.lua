@@ -166,6 +166,22 @@ package.loaded["DumpTruck/DumpTruckCore"] = {
         end
         return names
     end,
+    getShovelledSpritesForPour = function(square)
+        local floor = square and square:getFloor()
+        if floor and floor.modData then
+            local existing = floor.modData.shovelledSprites
+            if existing and existing[1] and Classify.isBaseTerrainSprite(existing[1]) then
+                local carried = {}
+                for i = 1, #existing do carried[i] = existing[i] end
+                return carried
+            end
+        end
+        local Core = package.loaded["DumpTruck/DumpTruckCore"]
+        if Core.isPouredRoad(square) then
+            return { "blends_natural_01_64" }
+        end
+        return Core.getRestoreSpriteNames(square)
+    end,
     classifySquare = classifySquare,
     debugPrint = function() end
 }

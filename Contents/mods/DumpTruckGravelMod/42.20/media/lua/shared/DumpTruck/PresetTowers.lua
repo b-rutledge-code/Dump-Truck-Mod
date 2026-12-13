@@ -63,7 +63,7 @@ local function placeNearbySites()
                 if DumpTruck.presetFootprintLoaded ~= nil
                     and not DumpTruck.presetFootprintLoaded(site.x, site.y, site)
                 then
-                    -- Chunk not loaded yet; leave key unset and retry next tick.
+                    -- Chunk not loaded yet; leave key unset and retry next minute.
                 else
                     local result = DumpTruck.placePresetSite(site.x, site.y, site)
                     if result ~= nil and result.ok == true then
@@ -96,15 +96,4 @@ local function placeNearbySites()
     end
 end
 
-local tickAccum = 0
-local function onTick()
-    tickAccum = tickAccum + 1
-    if tickAccum < 300 then
-        return
-    end
-    tickAccum = 0
-    placeNearbySites()
-end
-
 Events.EveryOneMinute.Add(placeNearbySites)
-Events.OnTick.Add(onTick)

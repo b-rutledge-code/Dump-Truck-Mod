@@ -63,5 +63,10 @@ description=
 description=[h2]Special Thanks[/h2]
 description=Huge thank you to [url=https://steamcommunity.com/id/fhqwhgadsGT]fhqwhgads[/url] for his dump truck model!
 description=Thanks to Hank_Mardukas for the sound effects!
+description=
+description=[h2]Road Builder lineup[/h2]
+description=[img]https://raw.githubusercontent.com/b-rutledge-code/CrawlerDozer/main/art/road_builder_lineup.png[/img]
+description=[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3433311021]Road Builder[/url] — dump truck + gravel roads
+description=[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3853201946]Road Builder: Dozer[/url] — clear trees, scrape dirt, winch
 tags=Build 42;Vehicles;Building;Multiplayer
 visibility=public
