@@ -3,14 +3,14 @@ module Base
 	model VolvoFE6Dump_base
 	{
 		mesh = vehicles/vehicle_FE6Dump|fhqFE6,
-		shader = vehicle_multiuv,
+		shader = vehicle_norandom_multiuv,
 		invertX = FALSE,
 		scale = 0.59,
 	}
 	model VolvoFE6Dump_Dump
 	{
 		mesh = vehicles/vehicle_FE6Dump|fhqFE6Dump,
-		shader = vehicle_multiuv,
+		shader = vehicle_norandom_multiuv,
 		invertX = TRUE,
 		scale = 0.59,
 	}
@@ -157,25 +157,25 @@ module Base
 	model VolvoFE6Dump_LeafL
 	{
 		mesh = vehicles/vehicle_FE6Dump|fhqFE6LeafL,
-		shader = vehicle_multiuv,
+		shader = vehicle_norandom_multiuv,
 		scale = 0.59,
 	}
 	model VolvoFE6Dump_LeafR
 	{
 		mesh = vehicles/vehicle_FE6Dump|fhqFE6LeafR,
-		shader = vehicle_multiuv,
+		shader = vehicle_norandom_multiuv,
 		scale = 0.59,
 	}
 	model VolvoFE6Dump_GasTank
 	{
 		mesh = vehicles/vehicle_FE6Dump|fhqFE6FuelTank,
-		shader = vehicle_multiuv,
+		shader = vehicle_norandom_multiuv,
 		scale = 0.59,
 	}
 	model VolvoFE6Dump_Exhaust
 	{
 		mesh = vehicles/vehicle_FE6Dump|fhqFE6Exhaust,
-		shader = vehicle_multiuv,
+		shader = vehicle_norandom_multiuv,
 		scale = 0.59,
 	}
 	model WheelFE6Dump_FrontL
@@ -224,6 +224,14 @@ module Base
 		skin
 		{
 			texture = Vehicles/vehicle_FE6Dump_shell,
+		}
+		skin
+		{
+			texture = Vehicles/vehicle_FE6Dump_shell_heavy,
+		}
+		skin
+		{
+			texture = Vehicles/vehicle_FE6Dump_shell_yellow,
 		}
 
 		textureMask = Vehicles/vehicle_FE6Dump_mask,
