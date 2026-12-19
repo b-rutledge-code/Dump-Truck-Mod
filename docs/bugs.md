@@ -236,7 +236,7 @@ Smoothing follows the same split. Gap fillers are checked on every square of a c
 ## Known Limitations
 
 - **Mechanics diagram** – Uses vanilla pickup overlay via `carMechanicsOverlay = Base.PickUpTruck` in `vehicle_dumptruck.txt` (functional, not FE6-accurate). Custom overlay art is optional follow-up.
-- **No bed tilt animation** – The truck bed does not visually tilt when dumping; would require model/animation support (see design-notes “Bed tilt animation”).
+- **Bed and hoist tilt** – The dump bed and hoist raise and lower on the local client (`DumpTruckBed.lua`). Other players receive a `bedPose` relay. Two-client visibility of that pose is still open (see Open Issues).
 - **Erosion cannot be re-enabled** – Once gravel is placed we call `disableErosion()`. If the player removes gravel (e.g. shovels), the game has no API to re-enable erosion on that square. “Traffic maintains the road” is not feasible without a game change.
 - **Tile-gap when skipping tiles between ticks** – **Resolved:** a pour tick rasterises the area swept since the last one, so tiles between two ticks are covered on any heading at any speed (see Resolved “Diagonal roads come out as a notched staircase”).
 - **One blend per square** – **Resolved (stage 1 multi-overlay):** a floor carries one edge-blend sprite per exposed face. `placeEdgeBlend` keeps other faces; cleanup removes only stale directions; `classify` reports every blend direction; `addEdgeBlends` places every open outward face on a diagonal end square.
@@ -244,6 +244,11 @@ Smoothing follows the same split. Gap fillers are checked on every square of a c
 
 ## Open Issues
 
+- **MP bed and hoist pose for other players** – Other players need to see the dump bed and hoist raise and lower. The driver owns the pose: `DumpTruck_part.SetBedRaised` sends `bedPose` (`vehicle`, `setId`, `angle`, `target`) when `DumpTruck.isLocalBedPoseOwner` is true. The server relays that command. The listener applies it with `DumpTruck_part.ApplyRemoteBedPose` and interpolates locally in `UpdateBedPose`. This path has no two-client dedicated-server check. Three gaps sit on that path:
+  - Pose publishes on `SetBedRaised`, and again when a moving pose first takes a pool set. Interpolation frames stay on the driver.
+  - A player who loads the truck after the raise has no catch-up pose.
+  - `dumpSoundStart` runs `playRemoteBedUp`, which plays `HydraulicLiftRaised` on the listener. The bed raise itself comes from `bedPose`.
+  Verify on two clients: driver raises and lowers; listener sees the bed and hoist move; a second player who walks up mid-dump sees the raised pose.
 - **Junk tip-out sound** – Each item the bed drops plays one short clip from the truck as it leaves. Design-notes “Tipping out the rest of the bed”.
 - **Straightaways: edge blends not filling in** – SP and MP verified for pour effect and edge blends (SP fix: server no longer re-places in same process; MP: dedicated server still places and syncs). If rare edge cases appear, investigate.
 - **One unclean edge blend observed** – Server coords (16360, 702): tile is on the **edge next to a gap filler**; several other gap-filler edges are fine, this was the only one. **Note:** Something about this spot left a blend we didn't clean. The suspected cause — cleanup skipping row ends, which is where a gap-filler-adjacent square usually sits — no longer holds: `smoothRoad` runs `removeOppositeEdgeBlends` over every square in a column, ends included. Watch for it recurring.

@@ -427,6 +427,16 @@ Managed dump clips start through `DumpTruckSound.play`, which calls `vehicle:pla
 
 ---
 
+## Bed pose — local tilt and MP relay
+
+The dump bed and hoist tilt on each client from a local pose (`angle`, `target`, pool `setId`). `SetBedRaised` sets the target. `UpdateBedPose` interpolates and writes model angles, including the hoist.
+
+**MP:** The driver publishes `bedPose` when the pose changes at start/stop, and when a moving pose first takes a pool set. The server relays that command. Listeners apply `setId`, `angle`, and `target`, then interpolate on their own client. `dumpSoundStart` / `dumpSoundStop` carry the hydraulic clips for listeners.
+
+Open MP gaps, and the two-client check still to run: `docs/bugs.md` “MP bed and hoist pose for other players”.
+
+---
+
 ## Cardinal Lock – UX of starting a straight road
 
 Getting the truck pointed exactly cardinal and beginning to dump at the exact right spot is awkward. Several ideas discussed:
