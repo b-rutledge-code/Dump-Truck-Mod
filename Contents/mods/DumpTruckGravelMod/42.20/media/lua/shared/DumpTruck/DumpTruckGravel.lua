@@ -512,6 +512,9 @@ function DumpTruck.onPlayerUpdateFunc(player)
         end
     end
     if player then
+        if not (isServer() and not isClient()) and player == getPlayer() then
+            DumpTruckSnapLine.maintain(player)
+        end
         local vehicle = player:getVehicle()
         -- Driver only: a passenger's client shares the same vehicle and would pour the same
         -- squares from a second machine, and would retire a session it does not own
@@ -853,6 +856,9 @@ Events.OnSave.Add(DumpTruck.releaseBedGovernor)
 
 -- Stop dumping
 function DumpTruck.stopDumping(vehicle)
+    if vehicle then
+        DumpTruckSnapLine.disengage(vehicle)
+    end
     if not vehicle or not DumpTruck.dumpingActive then
         return
     end
@@ -1023,6 +1029,18 @@ Events.OnClientCommand.Add(function(module, command, player, args)
         end
         DumpTruck.pouringSoundByVehicleId[args.vehicle] = nil
         relayDumpSound(player, command, args)
+    end
+end)
+
+-- A save can keep an edge blend that faces gravel across a chunk border. The pour pass
+-- clears those seams while both squares are loaded; this clears any that come back with
+-- the square. Multiplayer clients leave floor attachments to the server.
+Events.LoadGridsquare.Add(function(square)
+    if isClient() then
+        return
+    end
+    if square and DumpTruckCore.classifySquare(square) then
+        DumpTruckOverlays.removeOppositeEdgeBlends(square)
     end
 end)
 

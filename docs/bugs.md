@@ -167,6 +167,16 @@ objects=[blends_street_01_55 blends_street_01_55 blends_natural_01_22 ?]
 
 **Measured:** 60 sync events with zero duplicate floors, against every square before the fix. After a relog the two sides agreed exactly: `gravel=61 blends=40 gapFillers=10 stale=0 multiAttach=0 orphan=0 noFloor=0`.
 
+### Pad seam of edge blends down a chunk border after reload
+
+**Problem:** A gravel pad looked continuous while it was being laid. After leaving the area or reloading the save, a grass-coloured edge blend ran down the middle of the pad. The live tiles were stamped gravel on both sides of that line. The seam sat on x=17696, the west edge of a chunk (`17696 / 8 = 2212`). Outer pad edges kept their blends. Interior tiles away from the chunk border had none.
+
+**Root cause:** The seam blends were saved on the floor attachments of the chunk-border tiles. Cleanup removes them once both sides of the border are loaded. Overlay neighbour checks had been asking `getW` / `getE` / `getN` / `getS`, which return the pathfinding pointer. The engine clears that pointer on a chunk border when the neighbouring chunk unloads, so a pass laid beside an older strip can miss the gravel across the border and leave the older strip's outward blends in place. Those attachments come back with the chunk.
+
+**Fix:** Overlay neighbour checks read `getCell():getGridSquare` for the tile beside the square. `smoothRoad` cleans the column and the road squares touching it. On the world owner, `LoadGridsquare` runs the same stale-blend cleanup when a poured square loads. Multiplayer clients leave that load cleanup to the server.
+
+**Verified:** Unit test covers a west blend facing gravel when `getW` returns nil. Live pad check follows the deploy.
+
 ### Dump sounds duck with zoom and Vehicle Engine Volume
 
 **Problem:** Dump clips stayed at one loudness when the camera zoomed out, and ignored the Vehicle Engine Volume option. File clips are not FMOD events, so they never see `CameraZoom` or the `VehicleEngine` VCA.

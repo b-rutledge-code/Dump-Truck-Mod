@@ -1,5 +1,6 @@
 local DumpTruckConstants = require("DumpTruck/DumpTruckConstants")
 local DumpTruck = require("DumpTruck/DumpTruckGravel")
+local DumpTruckSnapLine = require("DumpTruck/DumpTruckSnapLine")
 
 local originalPerform = ISExitVehicle.perform
 
@@ -25,5 +26,6 @@ function ISExitVehicle:perform()
 
     if shouldEndDump and vehicle:getScriptName() == DumpTruckConstants.VEHICLE_SCRIPT_NAME then
         DumpTruck.stopDumping(vehicle)
+        DumpTruckSnapLine.disengage(vehicle)
     end
 end

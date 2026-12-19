@@ -355,8 +355,8 @@ Instead of steering the truck (which is impossible from Lua — see "steering th
    - **Drift check:** if the truck has drifted more than `SNAP_LINE_DRIFT_MAX` (3) tiles off the locked line, auto-disengage lock + stop dumping + warning sound.
    - **Position snap:** override `cx` or `cy` with the locked value before the pour point is taken, so both ends of the swept band sit on the locked line.
    - **Forward vector override:** use the stored cardinal `fx, fy` instead of the driver's actual direction, so the band runs along the lock.
-4. **All disengage paths stop dumping** — whether from drift, braking, or the radial menu toggle. The player must re-engage deliberately.
-5. The truck can wobble — the road still lands on a perfectly straight line of tiles.
+4. **Lock release:** stop dumping, leaving the truck, facing a different cardinal than the lock, the radial toggle, brake, and drift all disengage Snap Line. Brake and drift also stop dumping. A heading change keeps dumping and pours along the truck's new heading. The player re-engages Snap Line from the radial menu.
+5. The truck can wobble within the locked cardinal — the road still lands on a perfectly straight line of tiles.
 
 ### Key design decision: trust the existing forward vector
 
@@ -364,15 +364,16 @@ Early iterations used a hardcoded lookup table mapping `getAngleZ()` cardinal ce
 
 ### Files
 
-- `DumpTruckSnapLine.lua` (shared) — `engage()`, `disengage()`, `isActive()`, `getSnappedPosition()`, `getLockedForwardVector()`, `checkDrift()`, `getNearestHeading()`
-- `DumpTruckGravel.lua` — brake + drift check + position/vector override in `tryPourGravelUnderTruck`
+- `DumpTruckSnapLine.lua` (shared) — `engage()`, `disengage()`, `isActive()`, `getSnappedPosition()`, `getLockedForwardVector()`, `checkDrift()`, `getNearestHeading()`, `maintain()`
+- `DumpTruckGravel.lua` — brake + drift check + position/vector override in `tryPourGravelUnderTruck`; `stopDumping()` releases the lock; `onPlayerUpdateFunc` runs `maintain()`
+- `ISExitVehicleDumpTruck.lua` — driver exit stops dumping and releases the lock
 - `ISVehicleMenuDumpTruck.lua` — radial menu slices: "Enable Snap Line (N)" / "Disable Snap Line (N)" (action-oriented labels with direction)
 - `DumpTruckConstants.lua` — `SNAP_LINE_DRIFT_MAX = 3`, `SNAP_LINE_ENGAGE_THRESHOLD = 25`
 
 ### Audio feedback
 
 - **Engage:** `VehicleSeatBelt`
-- **Disengage (manual):** `VehicleDoorCloseWindow`
+- **Disengage (manual or heading change):** `VehicleDoorCloseWindow`
 - **Disengage (drift or braking):** `VehicleReverseBuzzer`
 - **Engage refused (not facing cardinal):** `VehicleReverseBuzzer`
 
@@ -458,6 +459,8 @@ A pour tick lays the road the truck drove since the last one. `DumpTruckBandRast
 ### Smoothing a column
 
 `smoothRoad` runs per column. **Gap fillers are checked on every square in it**, because a diagonal road's outer hull is a staircase and its corner pockets sit beside squares in the middle of a column as readily as beside the ends.
+
+**Neighbours come from the cell grid** (`getGridSquare` of the tile beside this one). Cleanup then walks the column and the ring of road squares touching it, so a strip poured beside an older one drops the shared-edge blends, including where that edge sits on a chunk border. `LoadGridsquare` repeats that cleanup on the world owner when a poured square loads, so a seam that was saved with the chunk is gone when the square comes back.
 
 **A gap filler never counts as gravel during corner detection,** neither as a seed nor in a pocket's neighbour count. Every filler a corner check can see is a corner the next tick can build on, so the road grows a fresh row of teeth down its side on every pass. Tried and reverted: an offline simulation of a single run showed the growth converging after two to four tiles, but in the game the same edge squares seed the check tick after tick and it does not.
 

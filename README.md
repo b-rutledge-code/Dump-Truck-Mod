@@ -31,7 +31,7 @@ A Project Zomboid mod that adds a Dump Truck capable of laying gravel roads.
 3. Choose a road width from the radial menu (V): 3 tiles by default or 2 tiles for narrow roads
 4. Raise the bed from the radial menu to begin dumping
 5. Drive to lay the road. The truck is limited to 5 km/h while the bed is raised
-6. (Optional) Enable Snap Line from the radial menu to lay perfectly straight N/S/E/W roads — automatically disengages on braking or drifting too far off-line
+6. (Optional) Enable Snap Line from the radial menu to lay perfectly straight N/S/E/W roads — the lock releases when dumping stops, you leave the truck, the truck faces a different cardinal, you brake, or you drift too far off-line
 7. Lower the bed from the radial menu, or leave the driver's seat
 
 **MP / sandbox:** In multiplayer, the host sets this in Sandbox Options (when creating or editing a save): open the "Dump Truck Gravel Mod" page and enable "Admin only (no world spawn)" to prevent dump trucks from spawning in the world; only admins can spawn them or place them on the map.

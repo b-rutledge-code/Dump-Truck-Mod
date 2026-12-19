@@ -37,6 +37,16 @@ getSprite = function(name)
 end
 
 local world
+getCell = function()
+    return {
+        getGridSquare = function(_, x, y, z)
+            if z ~= 0 then
+                return nil
+            end
+            return world[x .. "," .. y]
+        end
+    }
+end
 
 local function makeSquare(x, y, floorSprite)
     local floor = {
@@ -326,6 +336,16 @@ Overlays.placeEdgeBlend(seam, eastStale)
 equalsDirs(seam, { "WEST", "EAST" }, "seam starts with outward and inward blends")
 Overlays.removeEdgeBlendsBetweenPourableSquares(seam)
 equalsDirs(seam, { "WEST" }, "stale east blend cleaned; west outward blend kept")
+
+-- Chunk-edge seams: path pointers can be empty while the neighbouring tile is still there
+newWorld()
+local border = paveGravel(10, 10)
+paveGravel(9, 10)
+Overlays.placeEdgeBlend(border, Overlays.getEdgeBlendSprite("WEST", GRASS))
+border.getW = function() return nil end
+equalsDirs(border, { "WEST" }, "chunk-edge seam starts with a west blend facing gravel")
+Overlays.removeOppositeEdgeBlends(border)
+equalsDirs(border, {}, "chunk-edge seam drops the west blend that faces gravel")
 
 -- Gap filler paint: gravel floor + triangle attach (offset 1-4 in the grass row)
 local function paveGapFiller(x, y, triangleOffset)

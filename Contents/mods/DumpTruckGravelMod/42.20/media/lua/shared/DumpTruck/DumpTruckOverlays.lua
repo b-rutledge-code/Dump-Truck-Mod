@@ -9,6 +9,25 @@ local DumpTruckOverlays = {}
 
 local CARDINAL_DIRECTIONS = { "NORTH", "SOUTH", "EAST", "WEST" }
 local OPPOSITE_DIRECTION = { NORTH = "SOUTH", SOUTH = "NORTH", EAST = "WEST", WEST = "EAST" }
+-- Tile beside a square, read from the cell grid so a chunk edge still sees its neighbour.
+local NEIGHBOUR_DELTA = {
+    NORTH = { 0, -1 },
+    SOUTH = { 0, 1 },
+    EAST = { 1, 0 },
+    WEST = { -1, 0 },
+}
+
+local function getNeighbour(square, direction)
+    local delta = square and NEIGHBOUR_DELTA[direction]
+    if not delta then
+        return nil
+    end
+    local cell = getCell()
+    if not cell then
+        return nil
+    end
+    return cell:getGridSquare(square:getX() + delta[1], square:getY() + delta[2], square:getZ())
+end
 
 -- CENTRAL OVERLAY METHODS
 -- Overlays are attached sprites and nothing else: the engine saves them with the floor
@@ -189,10 +208,10 @@ end
 -- Helper: the four neighbors keyed by the direction they lie in
 local function getNeighborsByDirection(square)
     return {
-        NORTH = square:getN(),
-        SOUTH = square:getS(),
-        EAST = square:getE(),
-        WEST = square:getW()
+        NORTH = getNeighbour(square, "NORTH"),
+        SOUTH = getNeighbour(square, "SOUTH"),
+        EAST = getNeighbour(square, "EAST"),
+        WEST = getNeighbour(square, "WEST")
     }
 end
 
@@ -597,14 +616,6 @@ local function cardinalsAlong(dx, dy)
     return { vertical, horizontal }
 end
 
-local function getNeighbour(square, direction)
-    if direction == "NORTH" then return square:getN() end
-    if direction == "SOUTH" then return square:getS() end
-    if direction == "EAST" then return square:getE() end
-    if direction == "WEST" then return square:getW() end
-    return nil
-end
-
 --[[
     blendTowards: border this square against the terrain on one side.
 
@@ -714,10 +725,10 @@ function DumpTruckOverlays.checkForCornerPattern(gravelSquare)
 
     -- Check each adjacent square
     local adjacentChecks = {
-        {square = gravelSquare:getN(), dir = "NORTH", opposite = "SOUTH"},
-        {square = gravelSquare:getS(), dir = "SOUTH", opposite = "NORTH"},
-        {square = gravelSquare:getE(), dir = "EAST", opposite = "WEST"},
-        {square = gravelSquare:getW(), dir = "WEST", opposite = "EAST"}
+        {square = getNeighbour(gravelSquare, "NORTH"), dir = "NORTH", opposite = "SOUTH"},
+        {square = getNeighbour(gravelSquare, "SOUTH"), dir = "SOUTH", opposite = "NORTH"},
+        {square = getNeighbour(gravelSquare, "EAST"), dir = "EAST", opposite = "WEST"},
+        {square = getNeighbour(gravelSquare, "WEST"), dir = "WEST", opposite = "EAST"}
     }
 
     for _, check in ipairs(adjacentChecks) do
@@ -735,10 +746,10 @@ function DumpTruckOverlays.checkForCornerPattern(gravelSquare)
                 -- Pocket candidate (natural ground or a different material). Look for the
                 -- other same-material arm that closes an L with gravelSquare.
                 local otherAdjacentChecks = {
-                    {square = adjacentSquare:getN(), dir = "NORTH"},
-                    {square = adjacentSquare:getS(), dir = "SOUTH"},
-                    {square = adjacentSquare:getE(), dir = "EAST"},
-                    {square = adjacentSquare:getW(), dir = "WEST"}
+                    {square = getNeighbour(adjacentSquare, "NORTH"), dir = "NORTH"},
+                    {square = getNeighbour(adjacentSquare, "SOUTH"), dir = "SOUTH"},
+                    {square = getNeighbour(adjacentSquare, "EAST"), dir = "EAST"},
+                    {square = getNeighbour(adjacentSquare, "WEST"), dir = "WEST"}
                 }
 
                 local gravelCount = 0
@@ -1032,8 +1043,17 @@ function DumpTruckOverlays.smoothRoad(currentSquares, bandSet)
     -- Every square in the row, ends included: a blend only counts as stale when it faces
     -- gravel, so the outward blends just placed on the ends are left alone. Squares skipped
     -- as already-gravel are covered too, which heals seams when re-driving beside an old road.
+    -- The ring beside the column is cleaned as well: a pass laid next to an older strip has
+    -- to drop that strip's inward blends, including where the shared edge is a chunk border.
     for i = 1, #currentSquares do
-        DumpTruckOverlays.removeEdgeBlendsBetweenPourableSquares(currentSquares[i])
+        local square = currentSquares[i]
+        DumpTruckOverlays.removeEdgeBlendsBetweenPourableSquares(square)
+        for _, direction in ipairs(CARDINAL_DIRECTIONS) do
+            local neighbour = getNeighbour(square, direction)
+            if neighbour and DumpTruckCore.classifySquare(neighbour) then
+                DumpTruckOverlays.removeEdgeBlendsBetweenPourableSquares(neighbour)
+            end
+        end
     end
 end
 

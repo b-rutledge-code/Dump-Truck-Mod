@@ -143,4 +143,27 @@ function DumpTruckSnapLine.checkDrift(vehicle, cx, cy)
     return drift > DumpTruckConstants.SNAP_LINE_DRIFT_MAX
 end
 
+-- Drop the lock when this client is no longer driving the truck, or when the
+-- truck's nearest cardinal heading is no longer the locked direction.
+function DumpTruckSnapLine.maintain(player)
+    if not DumpTruckSnapLine.active then
+        return
+    end
+
+    local vehicle = player and player:getVehicle() or nil
+    local driving = vehicle
+        and vehicle:getScriptName() == DumpTruckConstants.VEHICLE_SCRIPT_NAME
+        and vehicle:getDriver() == player
+    if not driving then
+        DumpTruckSnapLine.disengage(vehicle)
+        return
+    end
+
+    local heading = DumpTruckSnapLine.getNearestHeading(vehicle)
+    if heading ~= "?" and heading ~= DumpTruckSnapLine.heading then
+        DumpTruckSnapLine.disengage(vehicle)
+        vehicle:playSound("VehicleDoorCloseWindow")
+    end
+end
+
 return DumpTruckSnapLine

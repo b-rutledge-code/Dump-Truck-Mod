@@ -39,6 +39,16 @@ getSprite = function(name)
 end
 
 local world
+getCell = function()
+    return {
+        getGridSquare = function(_, x, y, z)
+            if z ~= 0 then
+                return nil
+            end
+            return world[x .. "," .. y]
+        end
+    }
+end
 
 local function makeFloor(spriteName, modData)
     return {

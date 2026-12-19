@@ -15,7 +15,7 @@ Adds a dump truck (Volvo FE6) that places gravel, sand or dirt on the ground to 
 2. **Start dumping** – Sets `DumpTruck.dumpingActive`, starts the gravel loop with `playSoundImpl` and stores `DumpTruck.dumpLoopHandle`, begin bed-up state. Stop clears the switch, stops the handle, bed down.
 3. **Gravel tick** – While dumping, shared logic runs each tick: get vehicle position and direction (`DumpTruckCore.getVectorFromPlayer` or Snap Line locked vector), brake/drift check if Snap Line active, sweep the band since the last pour, and on each square place the next bed material (and gap fillers) with pour effect, then tip out one junk item. Consume from bed inventory. Stops when the bed holds neither pours nor junk.
 4. **Pour effect** – Client-only: when gravel is placed, add fake floor + overlay objects; over ~360ms swap overlay sprites then remove overlays to reveal gravel. Same delay for gap filler square so it doesn’t pop in early.
-5. **Snap Line** – On engage: require ~25° of cardinal, capture and snap forward vector and cross-axis from `getVectorFromPlayer`, store on this client (`DumpTruckSnapLine`). In dump path: if active, use locked position and vector, and disengage on brake or drift &gt;3 tiles.
+5. **Snap Line** – On engage: require ~25° of cardinal, capture and snap forward vector and cross-axis from `getVectorFromPlayer`, store on this client (`DumpTruckSnapLine`). In dump path: if active, use locked position and vector. The lock releases on stop dumping, leaving the truck, a different cardinal heading, radial disable, brake, or drift &gt;3 tiles. Brake and drift also stop dumping.
 
 ## Key Code & APIs
 
