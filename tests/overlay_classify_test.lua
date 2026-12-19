@@ -114,14 +114,14 @@ equals(existingRoad.sprite, "blends_natural_01_75", "classify reports which spri
 
 -- POURED MATERIALS
 --
--- Gravel is the one road that can be read off its sprite: no natural ground wears a street
--- tile. Sand and dirt pour onto the tiles beaches and dirt fields are made of, so only the
--- pouredFloor stamp separates a road we laid from ground that was always there. Getting this
--- wrong either charges a second bag for a finished road or treats a beach as one.
+-- Gravel's sprite-only fast path is the canonical bag-spill tile `_55`. Other gravel
+-- variants need the pouredFloor stamp. Sand and dirt pour onto beach/dirt tiles, so only
+-- the stamp separates a road we laid from ground that was always there.
 local SAND = Constants.POURABLE_BY_FLOOR_TYPE.sand.sprite
 local DIRT = Constants.POURABLE_BY_FLOOR_TYPE.dirt.sprite
+local gravelPourable = Constants.POURABLE_BY_FLOOR_TYPE.gravel
 
-equals(Classify.getPouredMaterial(GRAVEL, nil), "gravel", "gravel is known by its sprite alone")
+equals(Classify.getPouredMaterial(GRAVEL, nil), "gravel", "canonical gravel is known by its sprite alone")
 equals(Classify.getPouredMaterial(GRAVEL, "gravel"), "gravel", "gravel stamp agrees with its sprite")
 equals(Classify.getPouredMaterial(SAND, "sand"), "sand", "a stamped sand road is a road")
 equals(Classify.getPouredMaterial(DIRT, "dirt"), "dirt", "a stamped dirt road is a road")
@@ -130,6 +130,32 @@ equals(Classify.getPouredMaterial(DIRT, nil), nil, "a natural dirt field is not 
 equals(Classify.getPouredMaterial(GRASS, nil), nil, "plain grass is not a road")
 equals(Classify.getPouredMaterial(GRASS, "clay"), nil, "a material the truck cannot pour is not ours")
 equals(Classify.getPouredMaterial(GRASS, "shovelled"), nil, "an unrelated stamp is not a material")
+
+-- Gravel placement variants: map for settle/build paths; stamp for road identity
+check(gravelPourable.sprites ~= nil and #gravelPourable.sprites == 4, "gravel lists four placement sprites")
+for _, spriteName in ipairs(gravelPourable.sprites) do
+    equals(Constants.POURABLE_BY_SPRITE[spriteName], gravelPourable, spriteName .. " maps to gravel pourable")
+    equals(Classify.getPouredMaterial(spriteName, "gravel"), "gravel", spriteName .. " with stamp is gravel road")
+end
+equals(Classify.getPouredMaterial("blends_street_01_48", nil), nil, "world gravel _48 without stamp is not a road")
+equals(Classify.getPouredMaterial("blends_street_01_53", nil), nil, "world gravel _53 without stamp is not a road")
+equals(Classify.getPouredMaterial("blends_street_01_54", nil), nil, "world gravel _54 without stamp is not a road")
+
+-- pickFloorSprite: gravel picks from sprites; sand/dirt keep their single sprite
+local zombRandN = nil
+ZombRand = function(n)
+    zombRandN = n
+    return 0
+end
+equals(Constants.pickFloorSprite(gravelPourable), gravelPourable.sprites[1], "pickFloorSprite uses ZombRand index into sprites")
+equals(zombRandN, #gravelPourable.sprites, "pickFloorSprite passes sprite count to ZombRand")
+for i = 0, #gravelPourable.sprites - 1 do
+    ZombRand = function() return i end
+    equals(Constants.pickFloorSprite(gravelPourable), gravelPourable.sprites[i + 1], "pickFloorSprite index " .. i)
+end
+equals(Constants.pickFloorSprite(Constants.POURABLE_BY_FLOOR_TYPE.sand), SAND, "sand pickFloorSprite is the canonical sprite")
+equals(Constants.pickFloorSprite(Constants.POURABLE_BY_FLOOR_TYPE.dirt), DIRT, "dirt pickFloorSprite is the canonical sprite")
+equals(Constants.pickFloorSprite(nil), nil, "pickFloorSprite with no pourable is nil")
 
 -- Dirt pours onto the same tile the shovel leaves behind, so the stamp is doing all the work
 equals(DIRT, "blends_natural_01_64", "dirt and shovelled ground share a sprite")

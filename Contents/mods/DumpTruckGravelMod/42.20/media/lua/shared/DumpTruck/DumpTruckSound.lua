@@ -32,11 +32,16 @@ function DumpTruckSound.applyGain(emitter, handle)
     emitter:setVolume(handle, DumpTruckSound.getGain())
 end
 
-function DumpTruckSound.play(emitter, name)
+function DumpTruckSound.play(vehicle, name)
+    if not vehicle then
+        return nil
+    end
+    local emitter = vehicle:getEmitter()
     if not emitter then
         return nil
     end
-    local handle = emitter:playSound(name)
+    -- Local-only start. BaseVehicle.playSoundImpl forwards to the emitter IsoObject overload.
+    local handle = vehicle:playSoundImpl(name, nil)
     DumpTruckSound.applyGain(emitter, handle)
     return handle
 end

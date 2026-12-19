@@ -384,9 +384,9 @@ function DumpTruckOverlays.placeGapFiller(nonGravelSquare, triangleOffset, mater
     
     -- Save the ground as it was, floor sprite plus its own attachments, for the shovel
     local shovelledSprites = DumpTruckCore.getShovelledSpritesForPour(nonGravelSquare)
-    
+
     -- Place the road floor (now it's a road square for shoveling)
-    local newFloor = nonGravelSquare:addFloor(pourable.sprite)
+    local newFloor = nonGravelSquare:addFloor(DumpTruckConstants.pickFloorSprite(pourable))
     if not newFloor then
         return false
     end
@@ -470,7 +470,14 @@ function DumpTruckOverlays.convertFullRoadToGapFiller(roadSquare, triangleOffset
         return false
     end
 
-    local newFloor = roadSquare:addFloor(pourable.sprite)
+    local floorSprite = floor:getSprite()
+    local floorName = floorSprite and floorSprite:getName()
+    local roadSprite = DumpTruckConstants.pickFloorSprite(pourable)
+    if floorName and DumpTruckConstants.POURABLE_BY_SPRITE[floorName] == pourable then
+        roadSprite = floorName
+    end
+
+    local newFloor = roadSquare:addFloor(roadSprite)
     if not newFloor then
         return false
     end

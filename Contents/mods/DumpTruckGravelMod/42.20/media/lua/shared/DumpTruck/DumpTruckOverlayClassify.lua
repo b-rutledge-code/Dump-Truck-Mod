@@ -93,8 +93,10 @@ end
 --[[
     getPouredMaterial: which material a floor was poured from, or nil if it was not poured.
 
-    Gravel answers from its sprite alone: `blends_street_01_55` is a street tile, and no
-    natural ground wears one. Sand and dirt pour onto `blends_natural_01_5` and `_64`, the
+    Gravel pours may wear any of the four shovel-recognized street tiles (`sprites` on the
+    gravel pourable); those variants are placement art only. The stamp is the road identity.
+    The sprite-only fast path stays the canonical bag-spill tile `GRAVEL_SPRITE` (`_55`) for
+    legacy unstamped pours. Sand and dirt pour onto `blends_natural_01_5` and `_64`, the
     very tiles beaches and dirt fields are made of, so their sprite says only what the ground
     looks like. The `pouredFloor` stamp is what separates a road we laid from ground that was
     always there, which is the difference between skipping a tile and pouring it: natural

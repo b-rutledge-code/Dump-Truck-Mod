@@ -6,13 +6,13 @@ Adds a dump truck (Volvo FE6) that places gravel, sand or dirt on the ground to 
 
 ## Build Support
 
-- **42.20:** `Contents/mods/DumpTruckGravelMod/42.20/` – Active development (JSON translations, overlay classify, MP sync). Lua, media, and vehicle script live here.
-- **42.13:** `Contents/mods/DumpTruckGravelMod/42.13/` – Frozen at v1.3.1 (pre-JSON). Do not add features.
+- **42.20:** `Contents/mods/DumpTruckGravelMod/42.20/` – Active development and the Workshop branch to keep. Lua, media, and vehicle script live here.
+- **42.13:** Still in the tree as a frozen v1.3.1 branch. **Next release:** delete `Contents/mods/DumpTruckGravelMod/42.13/` so Road Builder ships a single build folder (repo policy: at most two game-build folders; this mod goes to one until a newer PZ branch is needed).
 
 ## Key Flow
 
 1. **Radial menu (V)** – Hooks `ISVehicleMenu.showRadialMenu`. For the dump truck script: adds slices Start/Stop Dumping, Road Width (2/3 tiles), Enable/Disable Snap Line (with direction label). Icons from `media/ui/vehicles/` (8-bit PNG, white stroke).
-2. **Start dumping** – Sets `DumpTruck.dumpingActive`, starts gravel loop sound (`DumpTruck.dumpLoopHandle`), begin bed-up state. Stop clears the switch, stops the handle, bed down.
+2. **Start dumping** – Sets `DumpTruck.dumpingActive`, starts the gravel loop with `playSoundImpl` and stores `DumpTruck.dumpLoopHandle`, begin bed-up state. Stop clears the switch, stops the handle, bed down.
 3. **Gravel tick** – While dumping, shared logic runs each tick: get vehicle position and direction (`DumpTruckCore.getVectorFromPlayer` or Snap Line locked vector), brake/drift check if Snap Line active, sweep the band since the last pour, and on each square place the next bed material (and gap fillers) with pour effect, then tip out one junk item. Consume from bed inventory. Stops when the bed holds neither pours nor junk.
 4. **Pour effect** – Client-only: when gravel is placed, add fake floor + overlay objects; over ~360ms swap overlay sprites then remove overlays to reveal gravel. Same delay for gap filler square so it doesn’t pop in early.
 5. **Snap Line** – On engage: require ~25° of cardinal, capture and snap forward vector and cross-axis from `getVectorFromPlayer`, store on this client (`DumpTruckSnapLine`). In dump path: if active, use locked position and vector, and disengage on brake or drift &gt;3 tiles.
@@ -21,8 +21,9 @@ Adds a dump truck (Volvo FE6) that places gravel, sand or dirt on the ground to 
 
 - **Namespace / modules:** `DumpTruck` (shared, gravel placement), `DumpTruckCore` (shared, vector/position), `DumpTruckSnapLine` (shared, engage/disengage/snap), `DumpTruckConstants` (shared), `DumpTruckPourEffect` (client), `DumpTruckBed` (shared), `DumpTruckOverlays` (shared). Menu: `ISVehicleMenuDumpTruck.lua` (client, hooks radial). Loot: `DumpTruckDistributions.lua` (server, `OnPreDistributionMerge` adds `CrateGravelBags` to construction and McCoy logging rooms).
 - **Config:** `DumpTruckConstants`: vehicle script name, `POURABLES` (bag → floor sprite → `pouredFloor` type for gravel/sand/dirt), drift/engage thresholds for Snap Line, pour stage ms, road width extents, bed-up speed limit, etc. Client Lua: `DumpTruck.dumpingActive`, `DumpTruck.dumpLoopHandle`, last-pour coords, `DumpTruckSnapLine` lock. Vehicle modData: `wideRoadMode` (`nil`/`true` = 3-tile pour, `false` = 2-tile), `initialized`. Floor modData: `pouredFloor` (vanilla's own key) is what marks a square as a road of ours.
-- **Events:** Radial menu is hooked by overriding `ISVehicleMenu.showRadialMenu`. Pour effect and gravel tick are driven from existing game update paths (client/server as appropriate). Dump start/stop also sends `dumpSoundStart` / `dumpSoundStop` so other MP clients play the same clips on that truck.
-- **APIs used:** `vehicle:getAngleZ()`, `getScript()`, `getModData()`, `getEmitter()`, `playSound`, `isBraking()`; `getCell()`, square methods, `AddTileObject`/`RemoveTileObject`, `getSprite()`, `DirtySlice()`, `RecalcProperties()`; `disableErosion()`; texture pack and sprite names from mod media. **Not used:** steering (CarController not exposed), `setAngles` (flips truck), re-enable erosion (no API).
+- **Events:** Radial menu is hooked by overriding `ISVehicleMenu.showRadialMenu`. Pour effect and gravel tick are driven from existing game update paths (client/server as appropriate). Dump and pour start/stop send `dumpSoundStart` / `dumpSoundStop` and `pourSoundStart` / `pourSoundStop` so other MP clients start and stop the same local clips on that truck.
+- **Audio:** Managed dump, hydraulic, and hopper-fill clips start with `vehicle:playSoundImpl(name, nil)` through `DumpTruckSound.play`. Each client stores its own handle and stops that handle. Gain is zoom × Vehicle Engine Volume.
+- **APIs used:** `vehicle:getAngleZ()`, `getScript()`, `getModData()`, `getEmitter()`, `playSoundImpl`, `isBraking()`; `getCell()`, square methods, `AddTileObject`/`RemoveTileObject`, `getSprite()`, `DirtySlice()`, `RecalcProperties()`; `disableErosion()`; texture pack and sprite names from mod media. **Not used:** steering (CarController not exposed), `setAngles` (flips truck), re-enable erosion (no API).
 
 ## References
 

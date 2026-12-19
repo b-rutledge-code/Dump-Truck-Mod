@@ -90,8 +90,9 @@ function ISFillHopper:start()
     self:setOverrideHandModels(nil, nil)
     self.character:setMetabolicTarget(Metabolics.HeavyDomestic)
     if DumpTruckHopper.FILL_SOUND ~= nil then
-        self.soundEmitter = vehicleOf(self):getEmitter()
-        self.sound = DumpTruckSound.play(self.soundEmitter, DumpTruckHopper.FILL_SOUND)
+        local vehicle = vehicleOf(self)
+        self.soundEmitter = vehicle:getEmitter()
+        self.sound = DumpTruckSound.play(vehicle, DumpTruckHopper.FILL_SOUND)
     end
 end
 

@@ -181,7 +181,7 @@ objects=[blends_street_01_55 blends_street_01_55 blends_natural_01_22 ?]
 
 **A second bug shares the cause.** `dumpingGravelActive` persists in the saved vehicle, while pouring runs only on the driver's client (`onPlayerUpdateFunc` skips when `isServer()`). A driver who logs out mid-dump halts placement but leaves the flag set, so the next person to drive that truck poured gravel immediately with no dump sound — the same desync heard from the other side.
 
-**Fix:** Session ownership is tracked in `DumpTruck.dumpSessionByVehicleId`, a plain Lua table keyed by `vehicle:getId()` that never leaves the client that started the run. Stopping is by sound name (`emitter:stopSoundByName("GravelDumpLoop")`, the same call vanilla uses for vehicle ignition sounds), so a lost handle no longer strands the loop, and `stopDumping` runs that stop unconditionally instead of returning early on the flag. `startDumping` stops first, so repeat Starts cannot stack. `HydraulicLiftDown` / `GravelDumpEnd` play only when a loop was actually playing, keeping an exit from an idle truck silent.
+**Fix:** Dump switch, loop handle, and last-pour point live on this client (`DumpTruck.dumpingActive`, `DumpTruck.dumpLoopHandle`). Listeners keep `DumpTruck.remoteLoopByVehicleId`. Managed clips start with `vehicle:playSoundImpl` and stop with `emitter:stopSound` on the stored handle. `startDumping` stops first, so repeat Starts cannot stack. `HydraulicLiftDown` / `GravelDumpEnd` play only when a loop was actually playing, keeping an exit from an idle truck silent. MP listeners follow `pourSoundStart` / `pourSoundStop` and the bed sound commands.
 
 For the armed truck, `tryPourGravelUnderTruck` retires a `dumpingGravelActive` it finds set with no local session, so an inherited flag clears on the next driver's first tick rather than pouring. `ISExitVehicle:perform` is overridden to end the session when the driver climbs out, reading the vehicle before calling the original: vanilla fires `OnExitVehicle` after `vehicle:exit()` and passes only the character, so the event itself is too late to identify the truck.
 
@@ -213,6 +213,16 @@ Smoothing follows the same split. Gap fillers are checked on every square of a c
 
 **Fix:** `healGapFillerTriangleFaces` runs after `fillGaps` in `smoothRoad` and converts solid road on a filler's triangle faces with `convertFullRoadToGapFiller`. The pour tick batches every column into one smooth pass and passes their union as `bandSet`, so squares under the band this tick stay solid (drive-over upgrades and the intentional spine). Full write-up: design-notes “Gap filler neighbour rule”.
 
+### Dump loop stays at one map tile after Start Dumping (MP)
+
+**Problem:** In multiplayer the gravel loop could keep playing at the tile where pouring started, after the truck drove away and after dumping stopped. Workshop reports described a loop stuck on one map tile. The same stuck loop showed up again on the dedicated server before this fix.
+
+**Root cause:** `DumpTruckSound.play` started managed clips with `emitter:playSound`. A vehicle emitter has no `parent`, so on a multiplayer client `playSound` sends `PlayWorldSound` at the emitter’s tile at that moment. Listeners played that world copy on a free emitter. The pour relay then started a second, handle-owned copy on the truck. Handle stop silenced the truck copy and left the world copy on the start tile. `GravelDumpLoop` is a looping clip, so that world copy kept going.
+
+**Fix:** Managed dump, hydraulic, and hopper-fill clips start with `vehicle:playSoundImpl(name, nil)`. Each client stores its own handle and stops that handle. The `pourSoundStart` / `pourSoundStop` relay stays, so listeners still start and stop with the pour. Vanilla reverse buzzer, door, and seatbelt clips stay on `playSound`.
+
+**Verified:** Two-client dedicated-server pass. Pouring stayed one loop, and stop left the truck and the original tile quiet.
+
 ## Known Limitations
 
 - **Mechanics diagram** – Uses vanilla pickup overlay via `carMechanicsOverlay = Base.PickUpTruck` in `vehicle_dumptruck.txt` (functional, not FE6-accurate). Custom overlay art is optional follow-up.
@@ -229,8 +239,6 @@ Smoothing follows the same split. Gap fillers are checked on every square of a c
 - **One unclean edge blend observed** – Server coords (16360, 702): tile is on the **edge next to a gap filler**; several other gap-filler edges are fine, this was the only one. **Note:** Something about this spot left a blend we didn't clean. The suspected cause — cleanup skipping row ends, which is where a gap-filler-adjacent square usually sits — no longer holds: `smoothRoad` runs `removeOppositeEdgeBlends` over every square in a column, ends included. Watch for it recurring.
 - **Dump loop sounds low and rumbling** – Observed in play: the gravel loop reads as a low rumble, missing the high end where the pouring gravel lives. The loop plays `media/sound/new_gravel_loop.ogg` (66 KB) via `GravelDumpLoop` in `sounds_dumptruck.txt`, and the sound folder also carries an unused `gravel_loop_12s.ogg` (116 KB) and `gravel_dump_dry.ogg` — worth comparing the three by ear, since the shipped loop is the leanest of them. Nothing in the pour path touches audio: sound is start, loop and end only, with no per-square clip, and both the script and the ogg files are byte-identical to `42.13`.
 - **Turn off debug before release** – `DumpTruckCore.debugMode` in `DumpTruckCore.lua` must be `false` before packaging/release (see design-notes “Debug”).
-- **Nearby players do not hear dumping** – Driver plays locally; `dumpSoundStart` / `dumpSoundStop` relay the same clips to other clients on that vehicle’s emitter. Verify with a second connected player.
-- **Dump loop stays at one map tile after rapid Start Dumping (MP)** – Workshop and local dedicated: mashing Start Dumping leaves `GravelDumpLoop` playing from the toggle square after driving away; Stop from that radial can miss it; relog clears it. Radial click uses the live truck; the slice is Start or Stop from `DumpTruck.dumpingActive` at menu open. Stop on that truck is `stopSound(DumpTruck.dumpLoopHandle)` on that emitter. Unreproduced here. Verify on this branch, then move to Resolved.
 - **Shovel + overlays** – Separate follow-up: [`plan-shovel-overlays.md`](plan-shovel-overlays.md) (UC1 add beside road; UC2–UC6 remove edge/centre/gap filler/spur/last tile).
 - **Snap Line UX** – Future ideas in design-notes: auto-regulator on engage, preview line on ground, pre-aim mode. No decision yet on priority.
 - **Dumping on other vehicle models** – Players ask to use this dump/pour on more than the current dump-truck script (`VEHICLE_SCRIPT_NAME`). Follow-up; no work now.

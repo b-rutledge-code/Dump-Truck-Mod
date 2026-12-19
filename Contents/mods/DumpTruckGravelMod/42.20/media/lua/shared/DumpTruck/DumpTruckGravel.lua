@@ -18,20 +18,25 @@ function DumpTruck.placeRoadFloorOnSquare(pourable, sq)
     if not pourable or not sq then
         return
     end
-    local sprite = pourable.sprite
-    
+
     -- Gap-filler upgrade housekeeping: read shovelledSprites first (carry the filler's
     -- list — never re-read this gravel floor), then strip the triangle, then replace floor.
     local shovelledSprites = DumpTruckCore.getShovelledSpritesForPour(sq)
 
     local existingOverlay = DumpTruckCore.classifySquare(sq)
+    local sprite = DumpTruckConstants.pickFloorSprite(pourable)
     if existingOverlay and existingOverlay.type == DumpTruckConstants.TILE_TYPES.GAP_FILLER then
         local existingFloor = sq:getFloor()
+        local floorSprite = existingFloor and existingFloor:getSprite()
+        local floorName = floorSprite and floorSprite:getName()
+        if floorName and DumpTruckConstants.POURABLE_BY_SPRITE[floorName] == pourable then
+            sprite = floorName
+        end
         existingFloor:RemoveAttachedAnims()
         -- No sync needed: addFloor below replaces this floor outright and announces the
         -- replacement to clients as a whole object, which carries no attachments.
     end
-    
+
     local newFloor = sq:addFloor(sprite)
     -- Set modData on the new floor so it can be restored when shoveled
     if newFloor and shovelledSprites and #shovelledSprites > 0 then
@@ -662,7 +667,7 @@ function DumpTruck.playRemotePourStop(vehicleId, playEnd)
     local emitter = vehicle and vehicle:getEmitter() or nil
     local wasPlaying = silencePourLoop(emitter, handle)
     if playEnd or wasPlaying then
-        DumpTruckSound.play(emitter, "GravelDumpEnd")
+        DumpTruckSound.play(vehicle, "GravelDumpEnd")
     end
 end
 
@@ -674,9 +679,8 @@ function DumpTruck.playRemotePourStart(vehicleId)
     if not vehicle or DumpTruck.remoteLoopByVehicleId[vehicleId] then
         return
     end
-    local emitter = vehicle:getEmitter()
-    DumpTruckSound.play(emitter, "GravelDumpStart")
-    DumpTruck.remoteLoopByVehicleId[vehicleId] = DumpTruckSound.play(emitter, "GravelDumpLoop")
+    DumpTruckSound.play(vehicle, "GravelDumpStart")
+    DumpTruck.remoteLoopByVehicleId[vehicleId] = DumpTruckSound.play(vehicle, "GravelDumpLoop")
 end
 
 function DumpTruck.playRemoteBedUp(vehicleId)
@@ -690,13 +694,13 @@ function DumpTruck.playRemoteBedUp(vehicleId)
     local handle = DumpTruck.remoteLoopByVehicleId[vehicleId]
     DumpTruck.remoteLoopByVehicleId[vehicleId] = nil
     silencePourLoop(vehicle:getEmitter(), handle)
-    DumpTruckSound.play(vehicle:getEmitter(), "HydraulicLiftRaised")
+    DumpTruckSound.play(vehicle, "HydraulicLiftRaised")
 end
 
 function DumpTruck.playRemoteBedDown(vehicleId, playPourEnd)
     DumpTruck.playRemotePourStop(vehicleId, playPourEnd)
     local vehicle = getVehicleById(vehicleId)
-    DumpTruckSound.play(vehicle and vehicle:getEmitter() or nil, "HydraulicLiftDown")
+    DumpTruckSound.play(vehicle, "HydraulicLiftDown")
 end
 
 --[[
@@ -714,7 +718,7 @@ function DumpTruck.stopPourSound(vehicle, playEnd, relay)
     local wasPlaying = silencePourLoop(emitter, handle)
     DumpTruck.dumpLoopHandle = nil
     if playEnd and wasPlaying then
-        DumpTruckSound.play(emitter, "GravelDumpEnd")
+        DumpTruckSound.play(vehicle, "GravelDumpEnd")
     end
     if relay and wasPlaying then
         sendDumpSoundCommand("pourSoundStop", vehicle, playEnd and true or false)
@@ -726,9 +730,8 @@ function DumpTruck.startPourSound(vehicle)
     if not vehicle or DumpTruck.dumpLoopHandle then
         return
     end
-    local emitter = vehicle:getEmitter()
-    DumpTruckSound.play(emitter, "GravelDumpStart")
-    DumpTruck.dumpLoopHandle = DumpTruckSound.play(emitter, "GravelDumpLoop")
+    DumpTruckSound.play(vehicle, "GravelDumpStart")
+    DumpTruck.dumpLoopHandle = DumpTruckSound.play(vehicle, "GravelDumpLoop")
     sendDumpSoundCommand("pourSoundStart", vehicle, false)
 end
 
@@ -760,8 +763,7 @@ function DumpTruck.startDumping(vehicle)
     DumpTruck.dumpLastCentreY = nil
     DumpTruck.junkedSquaresByVehicleId[vehicle:getId()] = nil
 
-    local emitter = vehicle:getEmitter()
-    DumpTruckSound.play(emitter, "HydraulicLiftRaised")
+    DumpTruckSound.play(vehicle, "HydraulicLiftRaised")
     sendDumpSoundCommand("dumpSoundStart", vehicle, false)
     DumpTruck_part.SetBedRaised(vehicle, true, false)
 end
@@ -858,7 +860,7 @@ function DumpTruck.stopDumping(vehicle)
 
     DumpTruck.releaseBedGovernor()
     local pourEnded = DumpTruck.stopPourSound(vehicle, true, false)
-    DumpTruckSound.play(vehicle:getEmitter(), "HydraulicLiftDown")
+    DumpTruckSound.play(vehicle, "HydraulicLiftDown")
     sendDumpSoundCommand("dumpSoundStop", vehicle, pourEnded)
     DumpTruck_part.SetBedRaised(vehicle, false, false)
 

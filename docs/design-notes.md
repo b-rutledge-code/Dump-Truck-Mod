@@ -39,15 +39,15 @@ Dividing by 16 normalizes any variant to its row start, which is how a blend for
 
 ## Multi-material pouring (IMPLEMENTED)
 
-The truck pours gravel, sand or dirt. `DumpTruckConstants.POURABLES` holds the triple for each — bag, floor sprite, `pouredFloor` type — and they are vanilla's own: `ISInventoryBuildMenu` spills each bag onto that sprite and `ISNaturalFloor` stamps that type, so a road the truck lays is the tile a player lays by hand with the same bag.
+The truck pours gravel, sand or dirt. `DumpTruckConstants.POURABLES` holds the triple for each — bag, canonical floor sprite, `pouredFloor` type — matching vanilla: `ISInventoryBuildMenu` spills each bag onto that canonical sprite and `ISNaturalFloor` stamps that type. Gravel also carries `sprites`, the four tiles `ISShovelGroundCursor` treats as gravel; truck pours and new gap fillers pick uniformly among them. Sand and dirt stay on one sprite.
 
-| Bag | Floor sprite | `pouredFloor` |
+| Bag | Floor sprite(s) | `pouredFloor` |
 |---|---|---|
-| `Base.Gravelbag` | `blends_street_01_55` | `gravel` |
+| `Base.Gravelbag` | `blends_street_01_48` / `_53` / `_54` / `_55` (canonical bag spill `_55`) | `gravel` |
 | `Base.Sandbag` | `blends_natural_01_5` | `sand` |
 | `Base.Dirtbag` | `blends_natural_01_64` | `dirt` |
 
-**A road is known by its stamp, not by its sprite.** Gravel could be read off its sprite alone, because a street tile is not something natural ground wears. Sand and dirt pour onto the tiles beaches and dirt fields are made of, and dirt in particular pours onto `blends_natural_01_64` — the same tile `ISShovelGround` leaves behind when ground is dug up. So `DumpTruckOverlayClassify.getPouredMaterial` reads `pouredFloor`, keeping the gravel sprite only as a fast path for roads poured before the truck recorded anything.
+**A road is known by its stamp, not by its sprite.** Gravel variants are placement art; the stamp is what marks a finished pour. The sprite-only fast path stays the canonical bag-spill tile `_55` for legacy unstamped pours. Sand and dirt pour onto the tiles beaches and dirt fields are made of, and dirt in particular pours onto `blends_natural_01_64` — the same tile `ISShovelGround` leaves behind when ground is dug up. So `DumpTruckOverlayClassify.getPouredMaterial` reads `pouredFloor`, keeping that `_55` fast path for roads poured before the truck recorded anything.
 
 Two mistakes this avoids, and they pull in opposite directions:
 
@@ -394,9 +394,9 @@ See "Cardinal Lock — steering the vehicle from Lua" above. Direct steering man
 
 ## Sound — dump session ownership
 
-**Dump switch, loop handle, and last-pour point live on this client.** `DumpTruck.dumpingActive` is the Start/Stop switch (radial label and pour). `DumpTruck.dumpLoopHandle` is the one `playSound("GravelDumpLoop")` channel. `DumpTruck.dumpLastTileX/Y` and `dumpLastCentreX/Y` are this run’s last pour point. One driver, one truck. Vehicle modData is not used for these: it syncs and is saved. Start/Stop nil leftover `modData.dumpingGravelActive` and `dumpLast*` so old saves drop those keys.
+**Dump switch, loop handle, and last-pour point live on this client.** `DumpTruck.dumpingActive` is the Start/Stop switch (radial label and pour). `DumpTruck.dumpLoopHandle` is the one `playSoundImpl("GravelDumpLoop")` channel on this client. Listeners keep `DumpTruck.remoteLoopByVehicleId[vehicleId]` for the same loop on their copy of the truck. `DumpTruck.dumpLastTileX/Y` and `dumpLastCentreX/Y` are this run’s last pour point. One driver, one truck. Vehicle modData is not used for these: it syncs and is saved. Start/Stop nil leftover `modData.dumpingGravelActive` and `dumpLast*` so old saves drop those keys.
 
-**Stop is by handle on this truck.** `stopDumpingSounds` calls `emitter:stopSound(DumpTruck.dumpLoopHandle)` when a handle is stored (`BaseVehicle.stopSound` / `BaseSoundEmitter.stopSound`). End clips play only when a loop was in fact playing. `startDumping` stops before it starts and stores the new handle. Radial Start/Stop looks up `playerObj:getVehicle()` at click time; the slice follows `DumpTruck.dumpingActive` at menu open.
+**Stop is by handle on this truck.** Pour stop calls `emitter:stopSound` on the stored handle (`BaseVehicle.stopSound` / `BaseSoundEmitter.stopSound`). End clips play only when a loop was in fact playing. Start stops before it starts and stores the new handle. Radial Start/Stop looks up `playerObj:getVehicle()` at click time; the slice follows `DumpTruck.dumpingActive` at menu open.
 
 **Pour follows the same switch.** `tryPourGravelUnderTruck` runs only when `DumpTruck.dumpingActive` is true. `onPlayerUpdateFunc` runs for the driver only, so a passenger neither pours nor stops someone else's dump.
 
@@ -420,9 +420,9 @@ Script `volume` sets the zoomed-in level.
 
 **Gain** (`DumpTruckSound.getGain`): zoom factor × (`getCore():getOptionVehicleEngineVolume() / 10`). Zoom uses the same `t` as vanilla `ParameterCameraZoom`: `(zoom - minZoom) / (maxZoom - minZoom)`, clamped 0–1. `t = 0` is closest. The zoom factor follows the step-van engine `CameraZoom` level: `1 - 0.421*t + 0.111*t*t` (1.0 zoomed in, 0.69 zoomed out). With no local player the zoom factor stays 1.
 
-`startDumping` and `stopDumpingSounds` play hydraulics, start, loop, and end through `emitter:playSound` and apply gain on the returned handle. While `DumpTruck.dumpingActive` and `dumpLoopHandle` are set, `onPlayerUpdateFunc` refreshes loop gain each pour tick. Snap Line and reverse-buzzer vanilla clips are unchanged.
+Managed dump clips start through `DumpTruckSound.play`, which calls `vehicle:playSoundImpl(name, nil)` and applies gain on the returned handle. While a loop handle is stored, `onPlayerUpdateFunc` refreshes loop gain each pour tick. Snap Line and reverse-buzzer vanilla clips stay on `playSound`.
 
-**MP:** The driver plays locally, then `dumpSoundStart` / `dumpSoundStop` go to the server with the vehicle id. The server relays to every other player. Those clients play the same clips on their copy of that vehicle’s emitter, with their own zoom and engine-volume gain. A truck that loses its driver while the server still has a dump-sound session gets a stop relay so the loop does not stick.
+**MP:** Each client starts its own managed clips with `playSoundImpl` and stops the stored handle. The driver sends `dumpSoundStart` / `dumpSoundStop` and `pourSoundStart` / `pourSoundStop` to the server with the vehicle id. The server relays those commands to every other player. Those clients play the same clips on their copy of that vehicle, with their own zoom and engine-volume gain. A truck that loses its driver while the server still has a dump-sound session gets a stop relay so the loop does not stick. Hopper fill uses the same `DumpTruckSound.play` path on the filling player’s client.
 
 ---
 

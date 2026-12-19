@@ -16,15 +16,26 @@ DumpTruckConstants.PART_NAME = "TruckBed"
 --[[
     What the truck can pour, and what a poured tile becomes.
 
-    Bag, floor sprite and floor type are vanilla's own triple: ISInventoryBuildMenu spills
-    each bag onto these sprites and ISNaturalFloor stamps these `pouredFloor` values, so a
-    road the truck lays is the same tile a player lays by hand with the same bag.
+    Bag, canonical floor sprite and floor type are vanilla's own triple: ISInventoryBuildMenu
+    spills each bag onto `sprite` and ISNaturalFloor stamps these `pouredFloor` values.
+    Gravel also lists `sprites` — the four tiles ISShovelGroundCursor treats as gravel — so
+    truck pours can vary visually while the stamp stays the road identity.
 
     A mixed load is spent in the order the bags sit in the bed, not in the order listed
     here, so a striped road records how the truck was packed.
 ]]
 DumpTruckConstants.POURABLES = {
-    { bag = "Base.Gravelbag", sprite = "blends_street_01_55",  floorType = "gravel" },
+    {
+        bag = "Base.Gravelbag",
+        sprite = "blends_street_01_55",
+        sprites = {
+            "blends_street_01_48",
+            "blends_street_01_53",
+            "blends_street_01_54",
+            "blends_street_01_55",
+        },
+        floorType = "gravel",
+    },
     { bag = "Base.Sandbag",   sprite = "blends_natural_01_5",  floorType = "sand" },
     { bag = "Base.Dirtbag",   sprite = "blends_natural_01_64", floorType = "dirt" },
 }
@@ -36,12 +47,32 @@ for _, pourable in ipairs(DumpTruckConstants.POURABLES) do
     DumpTruckConstants.POURABLE_BY_BAG[pourable.bag] = pourable
     DumpTruckConstants.POURABLE_BY_FLOOR_TYPE[pourable.floorType] = pourable
     DumpTruckConstants.POURABLE_BY_SPRITE[pourable.sprite] = pourable
+    if pourable.sprites then
+        for _, spriteName in ipairs(pourable.sprites) do
+            DumpTruckConstants.POURABLE_BY_SPRITE[spriteName] = pourable
+        end
+    end
 end
 
 -- Build-menu entity floors (GravelFloor / SandFloor / DirtFloor) use these sprites.
 -- Sand and dirt differ from the bag-spill sprites in POURABLES; map both.
 DumpTruckConstants.POURABLE_BY_SPRITE["blends_natural_01_5"] = DumpTruckConstants.POURABLE_BY_FLOOR_TYPE.sand
 DumpTruckConstants.POURABLE_BY_SPRITE["blends_natural_01_64"] = DumpTruckConstants.POURABLE_BY_FLOOR_TYPE.dirt
+
+--[[
+    Floor sprite to place for a pour. Gravel picks uniformly from `sprites`; sand and dirt
+    use their single canonical sprite. ZombRand(n) returns 0 .. n-1.
+]]
+function DumpTruckConstants.pickFloorSprite(pourable)
+    if not pourable then
+        return nil
+    end
+    local sprites = pourable.sprites
+    if sprites and #sprites > 0 then
+        return sprites[ZombRand(#sprites) + 1]
+    end
+    return pourable.sprite
+end
 
 -- What a pourable bag becomes once drained, per the bags' own ReplaceOnDeplete
 DumpTruckConstants.EMPTY_BAG_TYPE = "Base.EmptySandbag"
