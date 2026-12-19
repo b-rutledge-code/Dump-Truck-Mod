@@ -279,7 +279,9 @@ local function runInspectRoad(payload)
 	}
 end
 
--- Place a short 3-wide gravel band north of the player and run smoothRoad.
+-- Place a gravel band east of the player and run smoothRoad.
+-- Default axis y: width across X, length along Y (north-south road).
+-- axis "x": length along X, width across Y (east-west road).
 local function runPourTest(payload)
 	payload = payload or {}
 	local player = getPlayer()
@@ -292,47 +294,74 @@ local function runPourTest(payload)
 	end
 	local length = tonumber(payload.length) or 6
 	local width = tonumber(payload.width) or 3
+	local axis = payload.axis == "x" and "x" or "y"
 	-- One tile of east shift per row → staircase outer pockets for gap fillers.
-	local diagonal = payload.diagonal == true
+	local diagonal = payload.diagonal == true and axis == "y"
 	local px = math.floor(player:getX())
 	local py = math.floor(player:getY())
 	local pz = math.floor(player:getZ())
 	-- Offset so we don't pour under the truck: east of player.
 	local ox = px + 4
-	local oy = py - math.floor(length / 2)
+	local oy
+	if axis == "x" then
+		oy = py - math.floor(width / 2)
+	else
+		oy = py - math.floor(length / 2)
+	end
 	local pourable = DumpTruckConstants.POURABLE_BY_FLOOR_TYPE.gravel
 	local columns = {}
 	local bandSet = {}
 	local placed = 0
-	-- Match live pour: each column is a cross-section across road width (X here),
-	-- swept along length (Y). addEdgeBlends only borders a column's two ends, which
-	-- must be the left/right road edges — not the front/back of a length-wise strip.
-	for row = 0, length - 1 do
-		local column = {}
-		local rowOx = ox + (diagonal and row or 0)
-		for col = 0, width - 1 do
-			local x = rowOx + col
-			local y = oy + row
-			local sq = cell:getGridSquare(x, y, pz)
-			if sq then
-				DumpTruck.placeRoadFloorOnSquare(pourable, sq)
-				table.insert(column, sq)
-				bandSet[x .. "," .. y .. "," .. pz] = true
-				placed = placed + 1
+	-- Each column is a cross-section across road width, swept along length.
+	-- addEdgeBlends only borders a column's two ends, which must be the road edges.
+	if axis == "x" then
+		for col = 0, length - 1 do
+			local column = {}
+			local x = ox + col
+			for row = 0, width - 1 do
+				local y = oy + row
+				local sq = cell:getGridSquare(x, y, pz)
+				if sq then
+					DumpTruck.placeRoadFloorOnSquare(pourable, sq)
+					table.insert(column, sq)
+					bandSet[x .. "," .. y .. "," .. pz] = true
+					placed = placed + 1
+				end
+			end
+			if #column >= 2 then
+				table.insert(columns, column)
 			end
 		end
-		if #column >= 2 then
-			table.insert(columns, column)
+	else
+		for row = 0, length - 1 do
+			local column = {}
+			local rowOx = ox + (diagonal and row or 0)
+			for col = 0, width - 1 do
+				local x = rowOx + col
+				local y = oy + row
+				local sq = cell:getGridSquare(x, y, pz)
+				if sq then
+					DumpTruck.placeRoadFloorOnSquare(pourable, sq)
+					table.insert(column, sq)
+					bandSet[x .. "," .. y .. "," .. pz] = true
+					placed = placed + 1
+				end
+			end
+			if #column >= 2 then
+				table.insert(columns, column)
+			end
 		end
 	end
 	for _, column in ipairs(columns) do
 		DumpTruckOverlays.smoothRoad(column, bandSet)
 	end
+	local spanX = axis == "x" and length or width
+	local spanY = axis == "x" and width or length
 	-- Count attachments on the test band
 	local blends, gaps = 0, 0
 	local sampleAttached = {}
-	for col = 0, width - 1 do
-		for row = 0, length - 1 do
+	for col = 0, spanX - 1 do
+		for row = 0, spanY - 1 do
 			local sq = cell:getGridSquare(ox + col, oy + row, pz)
 			if sq then
 				local floor = sq:getFloor()
@@ -361,8 +390,8 @@ local function runPourTest(payload)
 	end
 	-- Also count gap fillers just outside the band (staircase pockets sit outside)
 	local aroundGaps = 0
-	for x = ox - 1, ox + width do
-		for y = oy - 1, oy + length do
+	for x = ox - 1, ox + spanX do
+		for y = oy - 1, oy + spanY do
 			local sq = cell:getGridSquare(x, y, pz)
 			if sq then
 				local overlay = DumpTruckCore.classifySquare(sq)
@@ -380,6 +409,8 @@ local function runPourTest(payload)
 		gapFillersInBand = gaps,
 		gapFillersAround = aroundGaps,
 		origin = { x = ox, y = oy, z = pz },
+		axis = axis,
+		span = { x = spanX, y = spanY },
 		isClient = isClient(),
 		isServer = isServer(),
 		sampleAttached = sampleAttached,

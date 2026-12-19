@@ -7,6 +7,7 @@ DumpTruck_part.Create = {}
 DumpTruck_part.Init = {}
 DumpTruck_part.Update = {}
 
+local DEBUG_HIDE_BED = false
 local BED_ANGLE_RAISED = -40
 local BED_TRAVEL_SECONDS = 1.2
 local HINGE_Y = 0.424840
@@ -56,10 +57,22 @@ for listIndex = 1, POOL_LISTS do
             end
             gravel[key] = ids
         end
+        local rods = {}
+        for rod = 1, 8 do
+            rods[rod] = "HoistRod" .. rod .. "_" .. suffix
+        end
         SETS[setId] = {
             partId = partId,
             bedId = "Bed" .. suffix,
             gravel = gravel,
+            hoist = {
+                frame = "HoistFrame" .. suffix,
+                lower = "HoistLower" .. suffix,
+                upper = "HoistUpper" .. suffix,
+                lift = "HoistLift" .. suffix,
+                barrel = "HoistBarrel" .. suffix,
+                rods = rods,
+            },
         }
     end
 end
@@ -133,6 +146,200 @@ local function hingeOffset(angle)
     return HINGE_Y - rotatedY, HINGE_Z - rotatedZ
 end
 
+-- Part meshes are scaled before rotate, then the Lua offset is added. Pin deltas use that scale.
+local MODEL_SCALE = 0.59
+
+-- Hoist pivots in the same Y-up space as the loaded mesh.
+-- Assimp keeps Blender length on Z, so the cab is positive Z and these pivots stay at Blender Y.
+local ARM_LEN = 0.92
+local BARREL_LEN = 0.26
+local ROD_COUNT = 8
+local ROD_MIN = 0.4851
+local ROD_MAX = 0.8315
+local LOWER_Y = 0.538
+local LOWER_Z = -0.80
+local UPPER_Y = 0.545
+local UPPER_Z = -0.80
+-- Ram barrel pin stays on the chassis plate. The piston pin is the plate above the knee.
+local BASE_Y = 0.28
+local BASE_Z = -0.96
+local PLATE_ALONG = 0.16
+local PIN_HINGE_Y = 0.425
+local PIN_HINGE_Z = -2.727
+local REST_HOIST = {
+    frame = "HoistFrame",
+    lower = "HoistLower",
+    upper = "HoistUpper",
+    lift = "HoistLift",
+    barrel = "HoistBarrel",
+    rods = { "HoistRod1", "HoistRod2", "HoistRod3", "HoistRod4", "HoistRod5", "HoistRod6", "HoistRod7", "HoistRod8" },
+}
+
+local function rotateYZ(y, z, pivotY, pivotZ, angle)
+    local theta = math.rad(angle)
+    local cosine = math.cos(theta)
+    local sine = math.sin(theta)
+    local relY = y - pivotY
+    local relZ = z - pivotZ
+    return pivotY + relY * cosine - relZ * sine, pivotZ + relY * sine + relZ * cosine
+end
+
+-- The bed stays on its rear hinge. The hoist pin follows that same rear-hinge swing.
+local function bedPin(angle)
+    local meshY, meshZ = rotateYZ(UPPER_Y, UPPER_Z, PIN_HINGE_Y, PIN_HINGE_Z, angle)
+    return meshY * MODEL_SCALE, meshZ * MODEL_SCALE, meshY, meshZ
+end
+
+local function pivotOffset(pivotY, pivotZ, angle)
+    local rotatedY, rotatedZ = rotateYZ(pivotY, pivotZ, 0, 0, angle)
+    return (pivotY - rotatedY) * MODEL_SCALE, (pivotZ - rotatedZ) * MODEL_SCALE
+end
+
+local function movedPivotOffset(restY, restZ, nowY, nowZ, angle)
+    local rotatedY, rotatedZ = rotateYZ(restY, restZ, 0, 0, angle)
+    return (nowY - rotatedY) * MODEL_SCALE, (nowZ - rotatedZ) * MODEL_SCALE
+end
+
+local function segAngle(ay, az, by, bz)
+    return math.deg(math.atan2(bz - az, by - ay))
+end
+
+local function kneePoint(upperY, upperZ, previousY, previousZ)
+    local dy = upperY - LOWER_Y
+    local dz = upperZ - LOWER_Z
+    local dist = math.sqrt(dy * dy + dz * dz)
+    if dist < 0.001 or dist > ARM_LEN * 2 - 0.001 then
+        return previousY or LOWER_Y, previousZ or LOWER_Z
+    end
+    local half = dist * 0.5
+    local height = math.sqrt(math.max(0, ARM_LEN * ARM_LEN - half * half))
+    local midY = (LOWER_Y + upperY) * 0.5
+    local midZ = (LOWER_Z + upperZ) * 0.5
+    local perpY = -dz / dist
+    local perpZ = dy / dist
+    local ay, az = midY + perpY * height, midZ + perpZ * height
+    local by, bz = midY - perpY * height, midZ - perpZ * height
+    if previousY == nil then
+        if az <= bz then return ay, az end
+        return by, bz
+    end
+    local da = (ay - previousY) * (ay - previousY) + (az - previousZ) * (az - previousZ)
+    local db = (by - previousY) * (by - previousY) + (bz - previousZ) * (bz - previousZ)
+    if da <= db then return ay, az end
+    return by, bz
+end
+
+local REST_KNEE_Y, REST_KNEE_Z = kneePoint(UPPER_Y, UPPER_Z, nil, nil)
+local REST_LOWER_ANGLE = segAngle(LOWER_Y, LOWER_Z, REST_KNEE_Y, REST_KNEE_Z)
+-- Upper arms stay pinned at the bed end, so the rest angle is measured from that top pin.
+local REST_UPPER_ANGLE = segAngle(UPPER_Y, UPPER_Z, REST_KNEE_Y, REST_KNEE_Z)
+
+local function pushPlate(kneeY, kneeZ, upperY, upperZ)
+    local dy = upperY - kneeY
+    local dz = upperZ - kneeZ
+    local dist = math.sqrt(dy * dy + dz * dz)
+    if dist < 0.001 then
+        return kneeY, kneeZ
+    end
+    return kneeY + dy / dist * PLATE_ALONG, kneeZ + dz / dist * PLATE_ALONG
+end
+
+local REST_PLATE_Y, REST_PLATE_Z = pushPlate(REST_KNEE_Y, REST_KNEE_Z, UPPER_Y, UPPER_Z)
+local REST_RAM_ANGLE = segAngle(BASE_Y, BASE_Z, REST_PLATE_Y, REST_PLATE_Z)
+
+local function solveHoist(angle)
+    local kneeY, kneeZ = kneePoint(UPPER_Y, UPPER_Z, nil, nil)
+    local step = angle < 0 and -2 or 2
+    local walked = 0
+    local upperY, upperZ = UPPER_Y, UPPER_Z
+    while math.abs(walked - angle) > 0.001 do
+        if angle < walked then
+            walked = math.max(angle, walked + step)
+        else
+            walked = math.min(angle, walked + step)
+        end
+        local _, _, meshY, meshZ = bedPin(walked)
+        upperY, upperZ = meshY, meshZ
+        kneeY, kneeZ = kneePoint(upperY, upperZ, kneeY, kneeZ)
+    end
+    local _, _, meshY, meshZ = bedPin(angle)
+    upperY, upperZ = meshY, meshZ
+    -- Barrel stays on the chassis. The piston stays on the plate above the knee.
+    local baseY, baseZ = BASE_Y, BASE_Z
+    local plateY, plateZ = pushPlate(kneeY, kneeZ, upperY, upperZ)
+    local ramDY = plateY - baseY
+    local ramDZ = plateZ - baseZ
+    local ramLen = math.sqrt(ramDY * ramDY + ramDZ * ramDZ)
+    return kneeY, kneeZ, upperY, upperZ, baseY, baseZ, ramLen, plateY, plateZ
+end
+
+local function rodIndex(ramLen)
+    local rodLen = ramLen - BARREL_LEN + 0.10
+    local span = ROD_MAX - ROD_MIN
+    local index = 1
+    if span > 0 then
+        index = math.floor(((rodLen - ROD_MIN) / span) * (ROD_COUNT - 1) + 0.5) + 1
+    end
+    if index < 1 then index = 1 end
+    if index > ROD_COUNT then index = ROD_COUNT end
+    return index
+end
+
+local function writeHoist(scriptPart, hoist, angle)
+    if not scriptPart or not hoist then return end
+    local kneeY, kneeZ, upperY, upperZ, baseY, baseZ, ramLen, plateY, plateZ = solveHoist(angle)
+    local lowerAngle = segAngle(LOWER_Y, LOWER_Z, kneeY, kneeZ) - REST_LOWER_ANGLE
+    local upperAngle = segAngle(upperY, upperZ, kneeY, kneeZ) - REST_UPPER_ANGLE
+    local ramAngle = segAngle(baseY, baseZ, plateY, plateZ) - REST_RAM_ANGLE
+    local lowerOY, lowerOZ = pivotOffset(LOWER_Y, LOWER_Z, lowerAngle)
+    -- Hold the bed pin on the lift. The knee end then meets the lower arms.
+    local renderY, renderZ = bedPin(angle)
+    local spunY, spunZ = rotateYZ(UPPER_Y, UPPER_Z, 0, 0, upperAngle)
+    local upperOY = renderY - MODEL_SCALE * spunY
+    local upperOZ = renderZ - MODEL_SCALE * spunZ
+    local chosen = rodIndex(ramLen)
+
+    writeModelAngle(scriptPart, hoist.frame, 0, 0, 0)
+    writeModelAngle(scriptPart, hoist.lower, lowerAngle, lowerOY, lowerOZ)
+    writeModelAngle(scriptPart, hoist.upper, upperAngle, upperOY, upperOZ)
+    local liftSpunY, liftSpunZ = rotateYZ(UPPER_Y, UPPER_Z, 0, 0, angle)
+    writeModelAngle(scriptPart, hoist.lift, angle, renderY - MODEL_SCALE * liftSpunY, renderZ - MODEL_SCALE * liftSpunZ)
+    local barrel = scriptPart:getModelById(hoist.barrel)
+    if barrel then
+        barrel:getOffset():set(0, baseY * MODEL_SCALE, baseZ * MODEL_SCALE)
+        barrel:getRotate():set(ramAngle, 0, 0)
+    end
+    for index, modelId in ipairs(hoist.rods) do
+        local rod = scriptPart:getModelById(modelId)
+        if rod then
+            if index == chosen then
+                rod:getOffset():set(0, plateY * MODEL_SCALE, plateZ * MODEL_SCALE)
+                rod:getRotate():set(ramAngle, 0, 0)
+            else
+                rod:getOffset():set(0, BURY_Y, 0)
+                rod:getRotate():set(0, 0, 0)
+            end
+        end
+    end
+end
+
+local function setHoistVisible(part, hoist, visible, angle)
+    if not part or not hoist then return end
+    part:setModelVisible(hoist.frame, visible)
+    part:setModelVisible(hoist.lower, visible)
+    part:setModelVisible(hoist.upper, visible)
+    part:setModelVisible(hoist.lift, visible)
+    part:setModelVisible(hoist.barrel, visible)
+    local chosen = nil
+    if visible then
+        local _, _, _, _, _, _, ramLen = solveHoist(angle or 0)
+        chosen = rodIndex(ramLen)
+    end
+    for index, modelId in ipairs(hoist.rods) do
+        part:setModelVisible(modelId, visible and index == chosen)
+    end
+end
+
 local function onDedicatedServer()
     return isServer() and not isClient()
 end
@@ -174,6 +381,7 @@ end
 
 local function hideRestModels(truckBed)
     truckBed:setModelVisible(REST_BED, false)
+    setHoistVisible(truckBed, REST_HOIST, false, 0)
     for _, modelId in pairs(REST_GRAVEL) do
         truckBed:setModelVisible(modelId, false)
     end
@@ -181,15 +389,24 @@ end
 
 -- Shared closed bed at angle 0. Uses the baked Bed_0 / Gravel*_0 pictures so the
 -- load does not depend on runtime bury offsets shared across every truck.
+local hideAllSetModels
+
 local function showRestFlat(truckBed, pose, level, force)
     hideLiveModels(truckBed)
+    local vehicle = truckBed:getVehicle()
+    if vehicle then
+        hideAllSetModels(vehicle)
+    end
     local gravelId = level and REST_GRAVEL[level] or nil
+    writeHoist(truckBed:getScriptPart(), REST_HOIST, 0)
     if not force and pose.restShown and pose.gravelKey == level then
+        setHoistVisible(truckBed, REST_HOIST, true, 0)
         return
     end
-    truckBed:setModelVisible(REST_BED, true)
+    truckBed:setModelVisible(REST_BED, not DEBUG_HIDE_BED)
+    setHoistVisible(truckBed, REST_HOIST, true, 0)
     for key, modelId in pairs(REST_GRAVEL) do
-        truckBed:setModelVisible(modelId, modelId == gravelId)
+        truckBed:setModelVisible(modelId, (not DEBUG_HIDE_BED) and modelId == gravelId)
     end
     pose.restShown = true
     pose.gravelKey = level
@@ -201,10 +418,17 @@ local function hideSetModels(vehicle, setId)
     local part = vehicle:getPartById(set.partId)
     if not part then return end
     part:setModelVisible(set.bedId, false)
+    setHoistVisible(part, set.hoist, false, 0)
     for _, ids in pairs(set.gravel) do
         for _, modelId in ipairs(ids) do
             part:setModelVisible(modelId, false)
         end
+    end
+end
+
+hideAllSetModels = function(vehicle)
+    for setId = 1, POOL_SIZE do
+        hideSetModels(vehicle, setId)
     end
 end
 
@@ -216,6 +440,8 @@ local function writeSetAngle(vehicle, setId, angle, activeGravelKey, activeShift
     local scriptPart = part:getScriptPart()
     local oy, oz = hingeOffset(angle)
     writeModelAngle(scriptPart, set.bedId, angle, oy, oz)
+    writeHoist(scriptPart, set.hoist, angle)
+    setHoistVisible(part, set.hoist, true, angle)
     activeShift = activeShift or 1
     for key, ids in pairs(set.gravel) do
         for shift, modelId in ipairs(ids) do
@@ -233,11 +459,12 @@ local function showSetModels(vehicle, setId, activeGravelKey)
     if not set then return end
     local part = vehicle:getPartById(set.partId)
     if not part then return end
-    part:setModelVisible(set.bedId, true)
+    part:setModelVisible(set.bedId, not DEBUG_HIDE_BED)
+    setHoistVisible(part, set.hoist, true, 0)
     for key, ids in pairs(set.gravel) do
         local show = key == activeGravelKey
         for _, modelId in ipairs(ids) do
-            part:setModelVisible(modelId, show)
+            part:setModelVisible(modelId, (not DEBUG_HIDE_BED) and show)
         end
     end
 end

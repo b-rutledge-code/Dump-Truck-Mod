@@ -14,6 +14,97 @@ module Base
 		invertX = TRUE,
 		scale = 0.59,
 	}
+	model VolvoFE6Dump_HoistFrame
+	{
+		mesh = vehicles/vehicle_FE6DumpHoist|HoistFrame,
+		texture = vehicles/vehicle_FE6Dump_hoist_steel,
+		invertX = FALSE,
+		scale = 0.59,
+	}
+	model VolvoFE6Dump_HoistLower
+	{
+		mesh = vehicles/vehicle_FE6DumpHoist|HoistLower,
+		texture = vehicles/vehicle_FE6Dump_hoist_steel,
+		invertX = FALSE,
+		scale = 0.59,
+	}
+	model VolvoFE6Dump_HoistUpper
+	{
+		mesh = vehicles/vehicle_FE6DumpHoist|HoistUpper,
+		texture = vehicles/vehicle_FE6Dump_hoist_steel,
+		invertX = FALSE,
+		scale = 0.59,
+	}
+	model VolvoFE6Dump_HoistLift
+	{
+		mesh = vehicles/vehicle_FE6DumpHoist|HoistLift,
+		texture = vehicles/vehicle_FE6Dump_hoist_steel,
+		invertX = FALSE,
+		scale = 0.59,
+	}
+	model VolvoFE6Dump_HoistBarrel
+	{
+		mesh = vehicles/vehicle_FE6DumpHoist|HoistBarrel,
+		texture = vehicles/vehicle_FE6Dump_hoist_steel,
+		invertX = FALSE,
+		scale = 0.59,
+	}
+	model VolvoFE6Dump_HoistRod1
+	{
+		mesh = vehicles/vehicle_FE6DumpHoist|HoistRod1,
+		texture = vehicles/vehicle_FE6Dump_hoist_chrome,
+		invertX = FALSE,
+		scale = 0.59,
+	}
+	model VolvoFE6Dump_HoistRod2
+	{
+		mesh = vehicles/vehicle_FE6DumpHoist|HoistRod2,
+		texture = vehicles/vehicle_FE6Dump_hoist_chrome,
+		invertX = FALSE,
+		scale = 0.59,
+	}
+	model VolvoFE6Dump_HoistRod3
+	{
+		mesh = vehicles/vehicle_FE6DumpHoist|HoistRod3,
+		texture = vehicles/vehicle_FE6Dump_hoist_chrome,
+		invertX = FALSE,
+		scale = 0.59,
+	}
+	model VolvoFE6Dump_HoistRod4
+	{
+		mesh = vehicles/vehicle_FE6DumpHoist|HoistRod4,
+		texture = vehicles/vehicle_FE6Dump_hoist_chrome,
+		invertX = FALSE,
+		scale = 0.59,
+	}
+	model VolvoFE6Dump_HoistRod5
+	{
+		mesh = vehicles/vehicle_FE6DumpHoist|HoistRod5,
+		texture = vehicles/vehicle_FE6Dump_hoist_chrome,
+		invertX = FALSE,
+		scale = 0.59,
+	}
+	model VolvoFE6Dump_HoistRod6
+	{
+		mesh = vehicles/vehicle_FE6DumpHoist|HoistRod6,
+		texture = vehicles/vehicle_FE6Dump_hoist_chrome,
+		invertX = FALSE,
+		scale = 0.59,
+	}
+	model VolvoFE6Dump_HoistRod7
+	{
+		mesh = vehicles/vehicle_FE6DumpHoist|HoistRod7,
+		texture = vehicles/vehicle_FE6Dump_hoist_chrome,
+		invertX = FALSE,
+		scale = 0.59,
+	}
+	model VolvoFE6Dump_HoistRod8
+	{
+		mesh = vehicles/vehicle_FE6DumpHoist|HoistRod8,
+		texture = vehicles/vehicle_FE6Dump_hoist_chrome,
+		invertX = FALSE,
+		scale = 0.59,
+	}
 	model VolvoFE6Dump_GravelFull
 	{
 		mesh = vehicles/vehicle_FE6DumpGravel|fhqFE6DumpGravelFull,
@@ -480,6 +571,97 @@ module Base
 			model Bed_0
 			{
 				file = VolvoFE6Dump_Dump,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8
+			{
+				file = VolvoFE6Dump_HoistRod8,
 				offset = 0.000000 0.000000 0.000000,
 				rotate = 0.0000 0.0000 0.0000,
 			}
@@ -5606,6 +5788,2281 @@ module Base
 				rotate = 0.0000 0.0000 0.0000,
 			}
 
+
+			model HoistFrame01
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower01
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper01
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift01
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel01
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_01
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_01
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_01
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_01
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_01
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_01
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_01
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_01
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame02
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower02
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper02
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift02
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel02
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_02
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_02
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_02
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_02
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_02
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_02
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_02
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_02
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame03
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower03
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper03
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift03
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel03
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_03
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_03
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_03
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_03
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_03
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_03
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_03
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_03
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame04
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower04
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper04
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift04
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel04
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_04
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_04
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_04
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_04
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_04
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_04
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_04
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_04
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame05
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower05
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper05
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift05
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel05
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_05
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_05
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_05
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_05
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_05
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_05
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_05
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_05
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame06
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower06
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper06
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift06
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel06
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_06
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_06
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_06
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_06
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_06
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_06
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_06
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_06
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame07
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower07
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper07
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift07
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel07
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_07
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_07
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_07
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_07
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_07
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_07
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_07
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_07
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame08
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower08
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper08
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift08
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel08
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_08
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_08
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_08
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_08
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_08
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_08
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_08
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_08
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame09
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower09
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper09
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift09
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel09
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_09
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_09
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_09
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_09
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_09
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_09
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_09
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_09
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame10
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower10
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper10
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift10
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel10
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_10
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_10
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_10
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_10
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_10
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_10
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_10
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_10
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame11
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower11
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper11
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift11
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel11
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_11
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_11
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_11
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_11
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_11
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_11
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_11
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_11
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame12
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower12
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper12
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift12
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel12
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_12
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_12
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_12
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_12
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_12
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_12
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_12
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_12
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame13
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower13
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper13
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift13
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel13
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_13
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_13
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_13
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_13
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_13
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_13
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_13
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_13
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame14
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower14
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper14
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift14
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel14
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_14
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_14
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_14
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_14
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_14
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_14
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_14
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_14
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame15
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower15
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper15
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift15
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel15
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_15
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_15
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_15
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_15
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_15
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_15
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_15
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_15
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame16
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower16
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper16
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift16
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel16
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_16
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_16
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_16
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_16
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_16
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_16
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_16
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_16
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame17
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower17
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper17
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift17
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel17
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_17
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_17
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_17
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_17
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_17
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_17
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_17
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_17
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame18
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower18
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper18
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift18
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel18
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_18
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_18
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_18
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_18
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_18
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_18
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_18
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_18
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame19
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower19
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper19
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift19
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel19
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_19
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_19
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_19
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_19
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_19
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_19
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_19
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_19
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame20
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower20
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper20
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift20
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel20
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_20
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_20
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_20
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_20
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_20
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_20
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_20
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_20
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame21
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower21
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper21
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift21
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel21
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_21
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_21
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_21
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_21
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_21
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_21
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_21
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_21
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame22
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower22
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper22
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift22
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel22
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_22
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_22
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_22
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_22
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_22
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_22
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_22
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_22
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame23
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower23
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper23
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift23
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel23
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_23
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_23
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_23
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_23
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_23
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_23
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_23
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_23
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame24
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower24
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper24
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift24
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel24
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_24
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_24
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_24
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_24
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_24
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_24
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_24
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_24
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame25
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower25
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper25
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift25
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel25
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_25
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_25
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_25
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_25
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_25
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_25
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_25
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_25
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
 		}
 
 		part BedAngle02
@@ -9288,6 +11745,2281 @@ module Base
 				rotate = 0.0000 0.0000 0.0000,
 			}
 
+
+			model HoistFrame01
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower01
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper01
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift01
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel01
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_01
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_01
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_01
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_01
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_01
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_01
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_01
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_01
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame02
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower02
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper02
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift02
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel02
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_02
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_02
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_02
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_02
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_02
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_02
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_02
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_02
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame03
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower03
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper03
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift03
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel03
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_03
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_03
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_03
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_03
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_03
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_03
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_03
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_03
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame04
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower04
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper04
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift04
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel04
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_04
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_04
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_04
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_04
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_04
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_04
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_04
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_04
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame05
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower05
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper05
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift05
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel05
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_05
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_05
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_05
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_05
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_05
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_05
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_05
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_05
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame06
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower06
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper06
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift06
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel06
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_06
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_06
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_06
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_06
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_06
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_06
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_06
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_06
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame07
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower07
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper07
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift07
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel07
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_07
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_07
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_07
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_07
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_07
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_07
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_07
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_07
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame08
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower08
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper08
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift08
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel08
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_08
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_08
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_08
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_08
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_08
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_08
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_08
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_08
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame09
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower09
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper09
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift09
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel09
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_09
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_09
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_09
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_09
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_09
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_09
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_09
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_09
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame10
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower10
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper10
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift10
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel10
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_10
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_10
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_10
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_10
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_10
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_10
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_10
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_10
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame11
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower11
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper11
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift11
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel11
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_11
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_11
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_11
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_11
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_11
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_11
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_11
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_11
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame12
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower12
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper12
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift12
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel12
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_12
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_12
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_12
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_12
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_12
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_12
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_12
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_12
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame13
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower13
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper13
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift13
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel13
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_13
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_13
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_13
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_13
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_13
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_13
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_13
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_13
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame14
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower14
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper14
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift14
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel14
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_14
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_14
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_14
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_14
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_14
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_14
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_14
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_14
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame15
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower15
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper15
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift15
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel15
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_15
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_15
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_15
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_15
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_15
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_15
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_15
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_15
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame16
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower16
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper16
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift16
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel16
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_16
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_16
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_16
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_16
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_16
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_16
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_16
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_16
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame17
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower17
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper17
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift17
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel17
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_17
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_17
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_17
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_17
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_17
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_17
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_17
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_17
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame18
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower18
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper18
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift18
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel18
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_18
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_18
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_18
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_18
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_18
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_18
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_18
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_18
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame19
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower19
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper19
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift19
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel19
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_19
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_19
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_19
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_19
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_19
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_19
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_19
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_19
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame20
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower20
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper20
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift20
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel20
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_20
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_20
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_20
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_20
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_20
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_20
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_20
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_20
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame21
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower21
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper21
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift21
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel21
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_21
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_21
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_21
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_21
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_21
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_21
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_21
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_21
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame22
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower22
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper22
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift22
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel22
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_22
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_22
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_22
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_22
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_22
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_22
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_22
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_22
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame23
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower23
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper23
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift23
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel23
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_23
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_23
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_23
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_23
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_23
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_23
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_23
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_23
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame24
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower24
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper24
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift24
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel24
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_24
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_24
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_24
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_24
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_24
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_24
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_24
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_24
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame25
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower25
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper25
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift25
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel25
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_25
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_25
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_25
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_25
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_25
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_25
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_25
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_25
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
 		}
 
 		part BedAngle03
@@ -12970,6 +17702,2281 @@ module Base
 				rotate = 0.0000 0.0000 0.0000,
 			}
 
+
+			model HoistFrame01
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower01
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper01
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift01
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel01
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_01
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_01
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_01
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_01
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_01
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_01
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_01
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_01
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame02
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower02
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper02
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift02
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel02
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_02
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_02
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_02
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_02
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_02
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_02
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_02
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_02
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame03
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower03
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper03
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift03
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel03
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_03
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_03
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_03
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_03
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_03
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_03
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_03
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_03
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame04
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower04
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper04
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift04
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel04
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_04
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_04
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_04
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_04
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_04
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_04
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_04
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_04
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame05
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower05
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper05
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift05
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel05
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_05
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_05
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_05
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_05
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_05
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_05
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_05
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_05
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame06
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower06
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper06
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift06
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel06
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_06
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_06
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_06
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_06
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_06
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_06
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_06
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_06
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame07
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower07
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper07
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift07
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel07
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_07
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_07
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_07
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_07
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_07
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_07
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_07
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_07
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame08
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower08
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper08
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift08
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel08
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_08
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_08
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_08
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_08
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_08
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_08
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_08
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_08
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame09
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower09
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper09
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift09
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel09
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_09
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_09
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_09
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_09
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_09
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_09
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_09
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_09
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame10
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower10
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper10
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift10
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel10
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_10
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_10
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_10
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_10
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_10
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_10
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_10
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_10
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame11
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower11
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper11
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift11
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel11
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_11
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_11
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_11
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_11
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_11
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_11
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_11
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_11
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame12
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower12
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper12
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift12
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel12
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_12
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_12
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_12
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_12
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_12
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_12
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_12
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_12
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame13
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower13
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper13
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift13
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel13
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_13
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_13
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_13
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_13
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_13
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_13
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_13
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_13
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame14
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower14
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper14
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift14
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel14
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_14
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_14
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_14
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_14
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_14
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_14
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_14
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_14
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame15
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower15
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper15
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift15
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel15
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_15
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_15
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_15
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_15
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_15
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_15
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_15
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_15
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame16
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower16
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper16
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift16
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel16
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_16
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_16
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_16
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_16
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_16
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_16
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_16
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_16
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame17
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower17
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper17
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift17
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel17
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_17
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_17
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_17
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_17
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_17
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_17
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_17
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_17
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame18
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower18
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper18
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift18
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel18
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_18
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_18
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_18
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_18
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_18
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_18
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_18
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_18
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame19
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower19
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper19
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift19
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel19
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_19
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_19
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_19
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_19
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_19
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_19
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_19
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_19
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame20
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower20
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper20
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift20
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel20
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_20
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_20
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_20
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_20
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_20
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_20
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_20
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_20
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame21
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower21
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper21
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift21
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel21
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_21
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_21
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_21
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_21
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_21
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_21
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_21
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_21
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame22
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower22
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper22
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift22
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel22
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_22
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_22
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_22
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_22
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_22
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_22
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_22
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_22
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame23
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower23
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper23
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift23
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel23
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_23
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_23
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_23
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_23
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_23
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_23
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_23
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_23
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame24
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower24
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper24
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift24
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel24
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_24
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_24
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_24
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_24
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_24
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_24
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_24
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_24
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistFrame25
+			{
+				file = VolvoFE6Dump_HoistFrame,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLower25
+			{
+				file = VolvoFE6Dump_HoistLower,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistUpper25
+			{
+				file = VolvoFE6Dump_HoistUpper,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistLift25
+			{
+				file = VolvoFE6Dump_HoistLift,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistBarrel25
+			{
+				file = VolvoFE6Dump_HoistBarrel,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod1_25
+			{
+				file = VolvoFE6Dump_HoistRod1,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod2_25
+			{
+				file = VolvoFE6Dump_HoistRod2,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod3_25
+			{
+				file = VolvoFE6Dump_HoistRod3,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod4_25
+			{
+				file = VolvoFE6Dump_HoistRod4,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod5_25
+			{
+				file = VolvoFE6Dump_HoistRod5,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod6_25
+			{
+				file = VolvoFE6Dump_HoistRod6,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod7_25
+			{
+				file = VolvoFE6Dump_HoistRod7,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
+
+			model HoistRod8_25
+			{
+				file = VolvoFE6Dump_HoistRod8,
+				offset = 0.000000 0.000000 0.000000,
+				rotate = 0.0000 0.0000 0.0000,
+			}
 		}
 
 		template = Seat/part/SeatFrontLeft,
