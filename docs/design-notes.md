@@ -427,6 +427,12 @@ Managed dump clips start through `DumpTruckSound.play`, which calls `vehicle:pla
 
 ---
 
+## FE6 cab size, wheels, and hoist
+
+The Volvo FE6 cab, chassis, fuel tank, and leaf springs use the original mesh size. The four wheel offsets in `vehicle_dumptruck.txt` sit on those axle spots, so the tires fill the arches. The dump bed keeps the ribbed mesh from the 1.11 truck. Hoist struts sit inside the chassis rails. The ram barrel pins to the hoist rear cross; `DumpTruckBed.lua` `BASE_Y` / `LOWER_Y` / `ROD_MIN` / `ROD_MAX` match that mesh.
+
+---
+
 ## Bed pose — local tilt and MP relay
 
 The dump bed and hoist tilt on each client from a local pose (`angle`, `target`, pool `setId`). `SetBedRaised` sets the target. `UpdateBedPose` interpolates and writes model angles, including the hoist.

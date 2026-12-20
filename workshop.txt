@@ -6,11 +6,9 @@ description=Fill a dump truck with gravel and lay roads as you drive. Link your 
 description=
 description=[b]Supports Multiplayer[/b]
 description=
-description=[h2]What's New — 1.11[/h2]
-description=[b]New white, heavy, and yellow dump truck textures[/b]
-description=- New cab, bed, and hoist textures on the Volvo FE6
-description=- Varied gravel textures on the road
-description=- Multiplayer dump sound no longer keeps looping after pouring stops
+description=[h2]What's New — 1.11.1[/h2]
+description=- Dump truck wheels sit in the arches again
+description=- Hoist struts and ram sit on the cab frame
 description=
 description=[h2]Features[/h2]
 description=- Volvo FE6 dump truck model (courtesy of [b]fhqwhgads[/b] from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2791656602]Motorious Zone[/url]!)

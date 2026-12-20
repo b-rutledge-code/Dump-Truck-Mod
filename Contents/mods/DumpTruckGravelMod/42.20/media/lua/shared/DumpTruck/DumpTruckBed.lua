@@ -154,14 +154,15 @@ local MODEL_SCALE = 0.59
 local ARM_LEN = 0.92
 local BARREL_LEN = 0.26
 local ROD_COUNT = 8
-local ROD_MIN = 0.4851
-local ROD_MAX = 0.8315
-local LOWER_Y = 0.538
+local ROD_MIN = 0.4514
+local ROD_MAX = 0.7271
+local LOWER_Y = 0.438
 local LOWER_Z = -0.80
 local UPPER_Y = 0.545
 local UPPER_Z = -0.80
--- Ram barrel pin stays on the chassis plate. The piston pin is the plate above the knee.
-local BASE_Y = 0.28
+-- Ram barrel pin stays on the hoist rear cross, the same base the arms use.
+-- The piston pin is the plate above the knee.
+local BASE_Y = 0.377
 local BASE_Z = -0.96
 local PLATE_ALONG = 0.16
 local PIN_HINGE_Y = 0.425

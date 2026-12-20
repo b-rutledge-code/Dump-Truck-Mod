@@ -233,6 +233,16 @@ Smoothing follows the same split. Gap fillers are checked on every square of a c
 
 **Verified:** Two-client dedicated-server pass. Pouring stayed one loop, and stop left the truck and the original tile quiet.
 
+### Dump truck wheels sit in the arches and the hoist fits the cab (v1.11.1)
+
+**Problem:** After the 1.11 truck update the rear duals sat forward of the rear arches, the front wheels sat short of the fenders, and the hoist struts stuck out past the chassis rails.
+
+**Root cause:** The FE6 cab, chassis, tank, and leaf springs had been scaled up while the dump bed and the four wheel offsets in `vehicle_dumptruck.txt` stayed on the original axle spots. The hoist was built for that larger cab.
+
+**Fix:** The cab, chassis, tank, and leaf springs use the original mesh size. Wheel offsets stay on those axle spots. The dump bed keeps the ribbed 1.11 mesh. Hoist struts sit inside the chassis rails, and the ram barrel pins to the hoist rear cross (`DumpTruckBed.lua` pivots match that mesh).
+
+**Verified:** Local SP client with the bed raised: wheels sit in the arches on the white and heavy trucks, hoist struts sit on the rails, and the ram is visible under the bed.
+
 ## Known Limitations
 
 - **Mechanics diagram** – Uses vanilla pickup overlay via `carMechanicsOverlay = Base.PickUpTruck` in `vehicle_dumptruck.txt` (functional, not FE6-accurate). Custom overlay art is optional follow-up.
