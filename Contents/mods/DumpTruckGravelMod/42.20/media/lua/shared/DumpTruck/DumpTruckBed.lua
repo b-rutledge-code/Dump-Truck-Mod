@@ -390,20 +390,13 @@ end
 
 -- Shared closed bed at angle 0. Uses the baked Bed_0 / Gravel*_0 pictures so the
 -- load does not depend on runtime bury offsets shared across every truck.
-local hideAllSetModels
-
 local function showRestFlat(truckBed, pose, level, force)
-    hideLiveModels(truckBed)
-    local vehicle = truckBed:getVehicle()
-    if vehicle then
-        hideAllSetModels(vehicle)
-    end
-    local gravelId = level and REST_GRAVEL[level] or nil
-    writeHoist(truckBed:getScriptPart(), REST_HOIST, 0)
     if not force and pose.restShown and pose.gravelKey == level then
-        setHoistVisible(truckBed, REST_HOIST, true, 0)
         return
     end
+    hideLiveModels(truckBed)
+    local gravelId = level and REST_GRAVEL[level] or nil
+    writeHoist(truckBed:getScriptPart(), REST_HOIST, 0)
     truckBed:setModelVisible(REST_BED, not DEBUG_HIDE_BED)
     setHoistVisible(truckBed, REST_HOIST, true, 0)
     for key, modelId in pairs(REST_GRAVEL) do
@@ -424,12 +417,6 @@ local function hideSetModels(vehicle, setId)
         for _, modelId in ipairs(ids) do
             part:setModelVisible(modelId, false)
         end
-    end
-end
-
-hideAllSetModels = function(vehicle)
-    for setId = 1, POOL_SIZE do
-        hideSetModels(vehicle, setId)
     end
 end
 
@@ -538,6 +525,12 @@ local function applyShown(vehicle, pose, force)
     end
 
     if pose.setId then
+        if pose.angle == 0 and pose.target == 0 then
+            releaseSet(vehicle, pose)
+            showRestFlat(truckBed, pose, level, true)
+            pose.bedShown = false
+            return
+        end
         local set = SETS[pose.setId]
         if not set then
             releaseSet(vehicle, pose)
