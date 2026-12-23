@@ -29,7 +29,7 @@ local REST_GRAVEL = {
     Gravel1_4 = "Gravel1_4_0",
 }
 local POOL_LISTS = 3
-local SETS_PER_LIST = 25
+local SETS_PER_LIST = 3
 local POOL_SIZE = POOL_LISTS * SETS_PER_LIST
 local BURY_Y = -100
 -- Four rolls across the gravel photo, 60px apart. 60 * 4 = 240, the texture width, so the cycle meets.
@@ -80,42 +80,28 @@ end
 local poseByVehicle = {}
 local setOwner = {}
 
-local function getFullBedUses(part)
+local function gravelLevelFor(part, pose)
     local container = part:getItemContainer()
-    if not container then return 0 end
+    if not container then return nil end
+    if not pose.bedCapacity then
+        pose.bedCapacity = container:getCapacity()
+    end
     -- Pour count for one full bag. The bag can report a smaller max than the pours it still holds.
+    local remaining = 0
     local usesPerBag = 1
     local items = container:getItems()
     for i = 0, items:size() - 1 do
         local item = items:get(i)
         if item and DumpTruckConstants.POURABLE_BY_BAG[item:getFullType()] then
-            local n = item:getMaxUses()
             local current = item:getCurrentUses()
+            remaining = remaining + current
+            local n = item:getMaxUses()
             if current > n then n = current end
             if n > usesPerBag then usesPerBag = n end
         end
     end
-    return math.floor(container:getCapacity() / BAG_WEIGHT) * usesPerBag
-end
-
-local function getPourableUsesFromPart(part)
-    local container = part:getItemContainer()
-    if not container then return 0 end
-    local total = 0
-    local items = container:getItems()
-    for i = 0, items:size() - 1 do
-        local item = items:get(i)
-        if item and DumpTruckConstants.POURABLE_BY_BAG[item:getFullType()] then
-            total = total + item:getCurrentUses()
-        end
-    end
-    return total
-end
-
-local function gravelLevelFor(part)
-    local remaining = getPourableUsesFromPart(part)
     if remaining <= 0 then return nil end
-    local full = getFullBedUses(part)
+    local full = math.floor(pose.bedCapacity / BAG_WEIGHT) * usesPerBag
     if full <= 0 then return "Gravel1_4" end
     local frac = remaining / full
     if frac > 0.90 then
@@ -357,6 +343,7 @@ local function poseFor(vehicle)
             gravelKey = nil,
             shift = 1,
             shiftTime = 0,
+            bedCapacity = nil,
         }
         poseByVehicle[vehicle] = pose
     end
@@ -390,6 +377,8 @@ end
 
 -- Shared closed bed at angle 0. Uses the baked Bed_0 / Gravel*_0 pictures so the
 -- load does not depend on runtime bury offsets shared across every truck.
+-- Gravel is shown before the bed so a render between visibility writes still
+-- has the load in the box.
 local function showRestFlat(truckBed, pose, level, force)
     if not force and pose.restShown and pose.gravelKey == level then
         return
@@ -397,11 +386,11 @@ local function showRestFlat(truckBed, pose, level, force)
     hideLiveModels(truckBed)
     local gravelId = level and REST_GRAVEL[level] or nil
     writeHoist(truckBed:getScriptPart(), REST_HOIST, 0)
-    truckBed:setModelVisible(REST_BED, not DEBUG_HIDE_BED)
-    setHoistVisible(truckBed, REST_HOIST, true, 0)
     for key, modelId in pairs(REST_GRAVEL) do
         truckBed:setModelVisible(modelId, (not DEBUG_HIDE_BED) and modelId == gravelId)
     end
+    truckBed:setModelVisible(REST_BED, not DEBUG_HIDE_BED)
+    setHoistVisible(truckBed, REST_HOIST, true, 0)
     pose.restShown = true
     pose.gravelKey = level
 end
@@ -447,14 +436,14 @@ local function showSetModels(vehicle, setId, activeGravelKey)
     if not set then return end
     local part = vehicle:getPartById(set.partId)
     if not part then return end
-    part:setModelVisible(set.bedId, not DEBUG_HIDE_BED)
-    setHoistVisible(part, set.hoist, true, 0)
     for key, ids in pairs(set.gravel) do
         local show = key == activeGravelKey
         for _, modelId in ipairs(ids) do
             part:setModelVisible(modelId, (not DEBUG_HIDE_BED) and show)
         end
     end
+    part:setModelVisible(set.bedId, not DEBUG_HIDE_BED)
+    setHoistVisible(part, set.hoist, true, 0)
 end
 
 local function clearSetOwner(setId, vehicle)
@@ -469,8 +458,17 @@ local function releaseSet(vehicle, pose)
     clearSetOwner(pose.setId, vehicle)
     pose.setId = nil
     pose.bedShown = false
-    pose.restShown = false
-    pose.gravelKey = nil
+end
+
+-- Rest models go up before the pool set comes down. Each setModelVisible rebuilds
+-- the vehicle mesh, and a render between those rebuilds would otherwise catch an
+-- empty bed.
+local function settleToRest(vehicle, pose, level)
+    local truckBed = truckBedPart(vehicle)
+    if truckBed then
+        showRestFlat(truckBed, pose, level, true)
+    end
+    releaseSet(vehicle, pose)
 end
 
 local function reclaimIdleSet(exceptVehicle)
@@ -478,10 +476,7 @@ local function reclaimIdleSet(exceptVehicle)
         if vehicle ~= exceptVehicle and pose.setId and pose.angle == 0 and pose.target == 0 then
             local setId = pose.setId
             local truckBed = truckBedPart(vehicle)
-            releaseSet(vehicle, pose)
-            if truckBed then
-                showRestFlat(truckBed, pose, gravelLevelFor(truckBed), true)
-            end
+            settleToRest(vehicle, pose, truckBed and gravelLevelFor(truckBed, pose) or nil)
             return setId
         end
     end
@@ -513,7 +508,7 @@ local function applyShown(vehicle, pose, force)
     if onDedicatedServer() then return end
     local truckBed = truckBedPart(vehicle)
     if not truckBed then return end
-    local level = gravelLevelFor(truckBed)
+    local level = gravelLevelFor(truckBed, pose)
     local moving = pose.angle ~= 0 or pose.target ~= 0
 
     if moving and not pose.setId then
@@ -526,26 +521,23 @@ local function applyShown(vehicle, pose, force)
 
     if pose.setId then
         if pose.angle == 0 and pose.target == 0 then
-            releaseSet(vehicle, pose)
-            showRestFlat(truckBed, pose, level, true)
-            pose.bedShown = false
+            settleToRest(vehicle, pose, level)
             return
         end
         local set = SETS[pose.setId]
         if not set then
-            releaseSet(vehicle, pose)
-            showRestFlat(truckBed, pose, level, true)
+            settleToRest(vehicle, pose, level)
             return
         end
         setOwner[pose.setId] = vehicle
-        hideLiveModels(truckBed)
-        hideRestModels(truckBed)
-        pose.restShown = false
+        writeSetAngle(vehicle, pose.setId, pose.angle, level, pose.shift)
         if force or not pose.bedShown or pose.gravelKey ~= level then
             showSetModels(vehicle, pose.setId, level)
             pose.bedShown = true
         end
-        writeSetAngle(vehicle, pose.setId, pose.angle, level, pose.shift)
+        hideLiveModels(truckBed)
+        hideRestModels(truckBed)
+        pose.restShown = false
         pose.gravelKey = level
         return
     end
@@ -561,22 +553,6 @@ local function showGravel(part, force)
     local pose = poseByVehicle[vehicle]
     if not pose then return end
     applyShown(vehicle, pose, force)
-end
-
-function DumpTruck_part.UpdateGravelLoads()
-    local cell = getCell()
-    if not cell then return end
-    local vehicles = cell:getVehicles()
-    local iterator = vehicles:iterator()
-    while iterator:hasNext() do
-        local vehicle = iterator:next()
-        if vehicle:getScriptName() == DumpTruckConstants.VEHICLE_SCRIPT_NAME then
-            local part = vehicle:getPartById(DumpTruckConstants.PART_NAME)
-            if part then
-                showGravel(part, false)
-            end
-        end
-    end
 end
 
 function DumpTruck_part.SetBedRaised(vehicle, raised, instant)
@@ -602,15 +578,8 @@ function DumpTruck_part.ApplyRemoteBedPose(vehicle, setId, angle, target)
         if previousOwner and previousOwner ~= vehicle then
             local previousPose = poseByVehicle[previousOwner]
             if previousPose and previousPose.setId == setId then
-                hideSetModels(previousOwner, setId)
-                previousPose.setId = nil
-                previousPose.bedShown = false
-                previousPose.restShown = false
-                previousPose.gravelKey = nil
                 local previousBed = truckBedPart(previousOwner)
-                if previousBed then
-                    showRestFlat(previousBed, previousPose, gravelLevelFor(previousBed), true)
-                end
+                settleToRest(previousOwner, previousPose, previousBed and gravelLevelFor(previousBed, previousPose) or nil)
             end
         end
         if pose.setId and pose.setId ~= setId then
@@ -645,19 +614,39 @@ local function advanceGravelShift(pose, dt)
     end
 end
 
+local function truckIsLoaded(vehicle)
+    return not vehicle:isRemovedFromWorld() and vehicle:getSquare() ~= nil
+end
+
 function DumpTruck_part.UpdateBedPose(dt)
-    if not dt or dt <= 0 then return end
-    local rate = math.abs(BED_ANGLE_RAISED) / BED_TRAVEL_SECONDS
+    local interpolate = dt and dt > 0
+    local rate = interpolate and (math.abs(BED_ANGLE_RAISED) / BED_TRAVEL_SECONDS) or 0
+    local unloaded = {}
     for vehicle, pose in pairs(poseByVehicle) do
-        if pose.angle ~= pose.target then
-            if pose.target < pose.angle then
-                pose.angle = math.max(pose.target, pose.angle - rate * dt)
-            else
-                pose.angle = math.min(pose.target, pose.angle + rate * dt)
+        if not truckIsLoaded(vehicle) then
+            unloaded[#unloaded + 1] = vehicle
+        else
+            local moving = pose.angle ~= 0 or pose.target ~= 0
+            if interpolate and moving then
+                if pose.angle ~= pose.target then
+                    if pose.target < pose.angle then
+                        pose.angle = math.max(pose.target, pose.angle - rate * dt)
+                    else
+                        pose.angle = math.min(pose.target, pose.angle + rate * dt)
+                    end
+                end
+                advanceGravelShift(pose, dt)
             end
+            applyShown(vehicle, pose, false)
         end
-        advanceGravelShift(pose, dt)
-        applyShown(vehicle, pose, false)
+    end
+    for i = 1, #unloaded do
+        local vehicle = unloaded[i]
+        local pose = poseByVehicle[vehicle]
+        if pose then
+            releaseSet(vehicle, pose)
+            poseByVehicle[vehicle] = nil
+        end
     end
 end
 

@@ -127,7 +127,10 @@ function DumpTruckCore.getPouredFloorStamp(floor)
     return floor:getModData().pouredFloor
 end
 
--- Classify a live square: returns {type, material, sprite, direction, triangleOffset} or nil
+-- Classify a live square: returns {type, material, sprite, direction, triangleOffset} or nil.
+-- The floor sprite and pouredFloor stamp decide whether the square can be one of our roads.
+-- Attachment names are collected only for those candidates. Grass, interiors, and unmarked
+-- natural floors return here without walking attached sprites.
 function DumpTruckCore.classifySquare(square)
     if not square then return nil end
 
@@ -137,10 +140,16 @@ function DumpTruckCore.classifySquare(square)
     local floorSprite = floor:getSprite()
     if not floorSprite then return nil end
 
+    local floorSpriteName = floorSprite:getName()
+    local pouredFloor = DumpTruckCore.getPouredFloorStamp(floor)
+    if not DumpTruckOverlayClassify.getPouredMaterial(floorSpriteName, pouredFloor) then
+        return nil
+    end
+
     return DumpTruckOverlayClassify.classify(
-        floorSprite:getName(),
+        floorSpriteName,
         DumpTruckCore.getAttachedSpriteNames(floor),
-        DumpTruckCore.getPouredFloorStamp(floor)
+        pouredFloor
     )
 end
 

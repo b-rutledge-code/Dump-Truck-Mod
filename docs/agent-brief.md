@@ -6,8 +6,7 @@ Adds a dump truck (Volvo FE6) that places gravel, sand or dirt on the ground to 
 
 ## Build Support
 
-- **42.20:** `Contents/mods/DumpTruckGravelMod/42.20/` – Active development and the Workshop branch to keep. Lua, media, and vehicle script live here.
-- **42.13:** Still in the tree as a frozen v1.3.1 branch. **Next release:** delete `Contents/mods/DumpTruckGravelMod/42.13/` so Road Builder ships a single build folder (repo policy: at most two game-build folders; this mod goes to one until a newer PZ branch is needed).
+- **42.20:** `Contents/mods/DumpTruckGravelMod/42.20/` – Active development and the Workshop folder to ship. Lua, media, and vehicle script live here. Shared Workshop files live in `Contents/mods/DumpTruckGravelMod/common/`.
 
 ## Key Flow
 

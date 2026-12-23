@@ -19,7 +19,7 @@ Mod-specific design and future ideas (not general PZ modding knowledge).
 
 An overlay is a sprite attached to the gravel floor with `AttachExistingAnim`, and that attachment is the only record of it. The engine serializes attached sprites in `IsoObject.save`/`load` and ships them inside the `UpdateItemSprite` packet, so both persistence and multiplayer sync come for free.
 
-**Reading an overlay back:** `DumpTruckCore.classifySquare(square)` collects the attached sprite names and the floor's `pouredFloor` stamp and hands them to `DumpTruckOverlayClassify`, which returns `gravel`, `edgeBlend` (with the cardinal it faces) or `gapFiller` (with its triangle offset), each carrying the `material` it was poured from, or nil when the floor is not ours.
+**Reading an overlay back:** `DumpTruckCore.classifySquare(square)` reads the floor sprite and the `pouredFloor` stamp first. Grass, interiors, and unmarked natural floors return nil here. Candidate road squares then collect attached sprite names and hand them to `DumpTruckOverlayClassify`, which returns `gravel`, `edgeBlend` (with the cardinal it faces) or `gapFiller` (with its triangle offset), each carrying the `material` it was poured from, or nil when the floor is not ours.
 
 **The tileset math:** Blend and triangle sprites share the `blends_natural_01` sheet, 16 tiles per row, one row per terrain. Position within the row is what carries meaning:
 
@@ -136,7 +136,7 @@ Currently not possible: erosion can only be disabled from Lua, not re-enabled.
 
 **Why a "custom non-erodable" sprite is a bad idea:** The idea was: use a custom gravel sprite that doesn't match any erosion region, so we never call `disableErosion()`. Then when the player shovels the gravel or swaps the floor, erosion could run again. **In practice:** When a chunk is first processed by erosion and the square has that custom floor, `validateSpawn()` finds no matching region and sets `doNothing = true`. That value is persisted. Nothing in the game resets erosion when the floor changes (digging or swapping doesn't call `ErosionData.Square.reset()`). So the square is permanently non-eroding even after the gravel is gone. This "first seen with custom floor" case happens whenever someone crosses into a chunk that was gravelled before that chunk was ever processed by erosion—e.g. every new chunk boundary—so the edge case is common, not rare.
 
-**Vanilla tiles:** Vanilla base tiles match a region, so they never get `doNothing = true` from this path. Only our custom (non-region-matching) tile triggers it.
+**Vanilla tiles:** `blends_natural_01*` and `blends_street*` match a region, so those floors keep an erosion category from this path. Carpentry and other non-matching floors can receive `doNothing` on first `validateSpawn`. Player-built B42 floors also call `disableErosion()` in `BuildRecipeCode.floor.OnCreate`.
 
 **"Hitching a ride" on an existing region:** We could use a vanilla sprite that *does* match a region so `doNothing` is never set. Then the square would remain "erodable" after we swap or dig. But then that region's erosion category (cracks, vegetation, etc.) runs on that square. We'd need a vanilla tile that matches a region but is effectively a no-op for that category, or we'd have to accept some erosion (e.g. cracks or grass) on gravelled squares. Not explored further for this mod.
 
@@ -144,9 +144,9 @@ Currently not possible: erosion can only be disabled from Lua, not re-enabled.
 
 ### Erosion on vanilla game roads
 
-Vanilla in-game roads use `blends_street` tiles that match the **street** erosion region. The erosion system does run on them, but vanilla erosion for streets is very mild—mostly cracks and minor vegetation at the edges over time, **not** trees or heavy foliage. Trees growing through roads would be a bug or unintended behavior; it's not how vanilla erosion works on `blends_street` tiles.
+Vanilla in-game roads use `blends_street` tiles that match the **street** erosion region. Street erosion paints cracks and, on some squares, crack grass. Trees and bushes belong to the nature region (`blends_natural_01*`).
 
-Our gravel uses a different sprite (not `blends_street`), so it doesn't get the same "mild crack" erosion that vanilla streets do. Without `disableErosion()`, our gravel squares get the natural region's erosion (grass, trees, bushes), which is why trees grow right through the road. With `disableErosion()`, nothing grows but we can never re-enable it.
+Truck gravel uses the same `blends_street` family (`_48` / `_53` / `_54` / `_55`). Erosion classifies a square once, from the floor present at first `LoadGridsquare`. A grass square already classified as nature keeps those nature categories after `addFloor` swaps the sprite, so trees and grass can still appear on the road. `disableErosion()` stops that leftover nature update. Map streets that were classified as street keep street cracks unless `doNothing` is set. Shared write-up: `reference/general/gravel-floors-and-erosion.md`.
 
 ### Idea: wipe foliage but allow cracks
 
@@ -240,7 +240,7 @@ The mechanics UI (open hood → E) draws the left-hand diagram from `ISCarMechan
    - **pz-pack tool** (see `reference/pz-pack/README.md`): Put each PNG in a folder with a matching TOML file. **Critical: the TOML filename stem must match the PNG filename stem** (e.g. `dumptruck_pour_01.png` needs `dumptruck_pour_01.toml`). A single TOML for multiple PNGs won't work — the tool pairs by name. Each TOML specifies `pos` and `size`. Run `pz-pack-tool pack ./InputDir ./OutputFile.pack`.
 
 3. **Place the pack in the mod**  
-   e.g. `Contents/mods/DumpTruckGravelMod/42.13/media/texturepacks/DumpTruckGravelMod.pack`.
+   e.g. `Contents/mods/DumpTruckGravelMod/42.20/media/texturepacks/DumpTruckGravelMod.pack`.
 
 4. **Register the pack in mod.info**  
    Add a line: `pack=DumpTruckGravelMod` (name without `.pack`). The game loads this pack with the mod.
@@ -435,7 +435,7 @@ The Volvo FE6 cab, chassis, fuel tank, and leaf springs use the original mesh si
 
 ## Bed pose — local tilt and MP relay
 
-The dump bed and hoist tilt on each client from a local pose (`angle`, `target`, pool `setId`). `SetBedRaised` sets the target. `UpdateBedPose` interpolates and writes model angles, including the hoist.
+The dump bed and hoist tilt on each client from a local pose (`angle`, `target`, pool `setId`). `SetBedRaised` sets the target. `UpdateBedPose` is the client frame walk over loaded dump trucks in `poseByVehicle`. A truck whose square is gone, or whose `isRemovedFromWorld()` is true, leaves that table and releases any pool set it still holds. Init puts a truck back after unload. A moving or held-up bed interpolates and writes model angles, including the hoist. A parked bed skips that pose work and still recounts bags for the rest gravel photo. Closing the bed shows the rest models first, then hides the pool set, so the load stays in the box through the swap.
 
 **MP:** The driver publishes `bedPose` when the pose changes at start/stop, and when a moving pose first takes a pool set. The server relays that command. Listeners apply `setId`, `angle`, and `target`, then interpolate on their own client. `dumpSoundStart` / `dumpSoundStop` carry the hydraulic clips for listeners.
 
@@ -476,7 +476,7 @@ A pour tick lays the road the truck drove since the last one. `DumpTruckBandRast
 
 `smoothRoad` runs per column. **Gap fillers are checked on every square in it**, because a diagonal road's outer hull is a staircase and its corner pockets sit beside squares in the middle of a column as readily as beside the ends.
 
-**Neighbours come from the cell grid** (`getGridSquare` of the tile beside this one). Cleanup then walks the column and the ring of road squares touching it, so a strip poured beside an older one drops the shared-edge blends, including where that edge sits on a chunk border. `LoadGridsquare` repeats that cleanup on the world owner when a poured square loads, so a seam that was saved with the chunk is gone when the square comes back.
+**Neighbours come from the cell grid** (`getGridSquare` of the tile beside this one). Cleanup then walks the column and the ring of road squares touching it, so a strip poured beside an older one drops the shared-edge blends, including where that edge sits on a chunk border. `LoadGridsquare` repeats that cleanup on the world owner when a poured square loads, so a seam that was saved with the chunk is gone when the square comes back. Classify reads the floor sprite and stamp first, so grass and interiors skip the attachment walk.
 
 **A gap filler never counts as gravel during corner detection,** neither as a seed nor in a pocket's neighbour count. Every filler a corner check can see is a corner the next tick can build on, so the road grows a fresh row of teeth down its side on every pass. Tried and reverted: an offline simulation of a single run showed the growth converging after two to four tiles, but in the game the same edge squares seed the check tick after tick and it does not.
 

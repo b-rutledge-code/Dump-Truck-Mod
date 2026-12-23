@@ -501,7 +501,6 @@ local elapsedTime = 0
 function DumpTruck.onPlayerUpdateFunc(player)
     if player and player == getPlayer() and not (isServer() and not isClient()) then
         DumpTruck_part.UpdateBedPose(GameTime:getInstance():getRealworldSecondsSinceLastUpdate())
-        DumpTruck_part.UpdateGravelLoads()
     end
     if not isServer() and player and player == getPlayer() then
         for vehicleId, handle in pairs(DumpTruck.remoteLoopByVehicleId) do
@@ -1035,6 +1034,8 @@ end)
 -- A save can keep an edge blend that faces gravel across a chunk border. The pour pass
 -- clears those seams while both squares are loaded; this clears any that come back with
 -- the square. Multiplayer clients leave floor attachments to the server.
+-- classifySquare reads the floor sprite and pouredFloor stamp first, and collects
+-- attachment names only when that square can be one of our roads.
 Events.LoadGridsquare.Add(function(square)
     if isClient() then
         return
