@@ -38,7 +38,7 @@ The hopper holds 600 gravel bags on the flood anchor (`modData.hopperBags` on `D
 
 Stock drives a thin gravel surface inside the bin cavity. Bag-count bands pick the plane: `>400` high (~67%+), `>200` mid (~34%), `>100` low (~17%), `>0` very-low (funnel), `0` empty. Each plane is a set of per-cell `hopper_gravel_*` objects at `fz=2`, baked from a gravel disc inside the hopper mesh so the rim and near walls cut the silhouette. Cell layout and shimmer frames live in `LoadingHopperGravelCells.lua` (from `pack_gravel_planes.py`). `DumpTruckHopper.syncGravelVisual` places or clears those objects after stock writes and after a flood stamp, and leaves them alone when the plane is unchanged.
 
-While stock is changing (and for a few seconds after), the client cycles three frames per cell. High is a center-weighted UV noise crawl; mid and low add light inward circular ripples on top of that noise. Very-low stays visual-only with no ripple treatment.
+A fill that changes hopper stock starts the client crawl on that hopper square. The client cycles three frames per cell for the pour and about 4 seconds after the last bag, then settles. High is a center-weighted UV noise crawl; mid and low add light inward circular ripples on top of that noise. Very-low stays visual-only with no ripple treatment. Idle clients leave that crawl off.
 
 Stepping away, the truck leaving the bay, lost power, a full bed, or an empty hopper stops the pour. Bags already loaded stay in the bed. Fill sound is `DumpTruckHopper.FILL_SOUND`.
 

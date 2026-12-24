@@ -324,6 +324,26 @@ function DumpTruckHopper.gravelCellsForPlane(plane)
     return GRAVEL_CELLS[plane]
 end
 
+-- Client shimmer registers this. Dedicated servers never load that client file.
+DumpTruckHopper.onShimmer = nil
+
+local function notifyShimmer(anchor)
+    if anchor == nil then
+        return
+    end
+    if isServer() then
+        sendServerCommand("DumpTruckGravelMod", "hopperShimmer", {
+            x = anchor:getX(),
+            y = anchor:getY(),
+            z = anchor:getZ(),
+        })
+        return
+    end
+    if DumpTruckHopper.onShimmer ~= nil then
+        DumpTruckHopper.onShimmer(anchor)
+    end
+end
+
 function DumpTruckHopper.spendStock(anchorSquare, count)
     if count == nil or count < 1 then
         return 0
@@ -658,6 +678,8 @@ function DumpTruckHopper.applyFill(player, vehicle, anchorX, anchorY, anchorZ, a
         return
     end
 
+    local stockChanged = false
+
     local function refundStock()
         local obj = anchorObject(anchor)
         if obj ~= nil then
@@ -665,6 +687,7 @@ function DumpTruckHopper.applyFill(player, vehicle, anchorX, anchorY, anchorZ, a
             data.hopperBags = (tonumber(data.hopperBags) or 0) + 1
             transmitAnchor(obj)
             DumpTruckHopper.syncGravelVisual(anchor)
+            stockChanged = true
         end
     end
 
@@ -683,6 +706,7 @@ function DumpTruckHopper.applyFill(player, vehicle, anchorX, anchorY, anchorZ, a
             if DumpTruckHopper.spendStock(anchor, 1) < 1 then
                 break
             end
+            stockChanged = true
             if isServer() then
                 sendRemoveItemFromContainer(container, empty)
             end
@@ -704,6 +728,7 @@ function DumpTruckHopper.applyFill(player, vehicle, anchorX, anchorY, anchorZ, a
             if DumpTruckHopper.spendStock(anchor, 1) < 1 then
                 break
             end
+            stockChanged = true
             local item = container:AddItem(DumpTruckHopper.BAG)
             if item == nil then
                 refundStock()
@@ -715,6 +740,10 @@ function DumpTruckHopper.applyFill(player, vehicle, anchorX, anchorY, anchorZ, a
             container:setDrawDirty(true)
             state.added = state.added + 1
         end
+    end
+
+    if stockChanged then
+        notifyShimmer(anchor)
     end
 end
 

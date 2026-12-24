@@ -1,21 +1,24 @@
--- Cycle hopper interior gravel frames while stock is changing (fill in progress).
+-- Cycle hopper interior gravel frames while a fill is changing stock.
 -- Shimmer is baked with radial UV falloff so motion reads strongest at the outlet.
+-- OnTick runs only while a crawl is active: fill pings start it, and the hold
+-- ending removes it. Frame swaps need a timed tick; there is no fill-only event
+-- that also covers the 4 s settle after the last bag.
 
 local DumpTruckHopper = require("DumpTruck/DumpTruckHopper")
 
-local POLL_SECONDS = 0.5
 -- 0.15 * 3/2: one-third slower frame swaps (ripples read clearer).
 local FRAME_SECONDS = 0.225
 local HOLD_SECONDS = 4.0
-local SEARCH_RADIUS = 12
 
-local lastPoll = 0
 local lastFrameSwap = 0
-local lastStock = nil
-local lastAnchorX = nil
-local lastAnchorY = nil
 local shimmerUntil = 0
 local frameIndex = 1
+local anchorX = nil
+local anchorY = nil
+local anchorZ = nil
+local tickListening = false
+
+local onTick
 
 local function now()
     if getTimestampMs ~= nil then
@@ -73,62 +76,46 @@ local function applyFrame(anchor, plane, index)
     end
 end
 
-local function onPlayerUpdate(player)
-    if isServer() then
+local function stopTick()
+    if not tickListening then
         return
     end
-    if player == nil or player ~= getPlayer() then
-        return
+    Events.OnTick.Remove(onTick)
+    tickListening = false
+    shimmerUntil = 0
+    frameIndex = 1
+    anchorX = nil
+    anchorY = nil
+    anchorZ = nil
+end
+
+local function currentAnchor()
+    if anchorX == nil then
+        return nil
     end
+    local cell = getCell()
+    if cell == nil then
+        return nil
+    end
+    return cell:getGridSquare(anchorX, anchorY, anchorZ)
+end
+
+onTick = function()
     local t = now()
-    local square = player:getCurrentSquare()
-    if square == nil then
-        return
-    end
-
-    if t - lastPoll >= POLL_SECONDS then
-        lastPoll = t
-        local anchor = DumpTruckHopper.anchorNear(square, SEARCH_RADIUS)
-        if anchor == nil then
-            if shimmerUntil > 0 and t >= shimmerUntil and lastAnchorX ~= nil then
-                -- Settled with no nearby hopper — nothing to reset.
-                shimmerUntil = 0
-                frameIndex = 1
-                lastStock = nil
-                lastAnchorX = nil
-                lastAnchorY = nil
-            end
-            return
-        end
-        local stock = DumpTruckHopper.getStock(anchor)
-        local ax, ay = anchor:getX(), anchor:getY()
-        if lastStock ~= nil and (stock ~= lastStock or ax ~= lastAnchorX or ay ~= lastAnchorY) then
-            shimmerUntil = t + HOLD_SECONDS
-        end
-        lastStock = stock
-        lastAnchorX = ax
-        lastAnchorY = ay
-    end
-
-    if shimmerUntil <= 0 then
-        return
-    end
-
-    local anchor = DumpTruckHopper.anchorNear(square, SEARCH_RADIUS)
+    local anchor = currentAnchor()
     if anchor == nil then
+        stopTick()
         return
     end
     local plane = DumpTruckHopper.planeForStock(DumpTruckHopper.getStock(anchor))
     if plane == nil then
-        shimmerUntil = 0
-        frameIndex = 1
+        stopTick()
         return
     end
 
     if t >= shimmerUntil then
         applyFrame(anchor, plane, 1)
-        shimmerUntil = 0
-        frameIndex = 1
+        stopTick()
         return
     end
 
@@ -142,4 +129,43 @@ local function onPlayerUpdate(player)
     end
 end
 
-Events.OnPlayerUpdate.Add(onPlayerUpdate)
+local function startShimmer(anchor)
+    if isServer() then
+        return
+    end
+    if anchor == nil then
+        return
+    end
+    local t = now()
+    anchorX = anchor:getX()
+    anchorY = anchor:getY()
+    anchorZ = anchor:getZ()
+    shimmerUntil = t + HOLD_SECONDS
+    if tickListening then
+        return
+    end
+    lastFrameSwap = t
+    frameIndex = 1
+    Events.OnTick.Add(onTick)
+    tickListening = true
+end
+
+DumpTruckHopper.onShimmer = startShimmer
+
+Events.OnServerCommand.Add(function(module, command, args)
+    if module ~= "DumpTruckGravelMod" or command ~= "hopperShimmer" or args == nil then
+        return
+    end
+    if args.x == nil or args.y == nil or args.z == nil then
+        return
+    end
+    local cell = getCell()
+    if cell == nil then
+        return
+    end
+    local anchor = cell:getGridSquare(args.x, args.y, args.z)
+    if anchor == nil then
+        return
+    end
+    startShimmer(anchor)
+end)

@@ -79,6 +79,7 @@ end
 
 local poseByVehicle = {}
 local setOwner = {}
+local BED_FILL_POLL_MS = 500
 
 local function gravelLevelFor(part, pose)
     local container = part:getItemContainer()
@@ -114,6 +115,26 @@ local function gravelLevelFor(part, pose)
         return "Gravel1_2"
     end
     return "Gravel1_4"
+end
+
+local function pourableUses(vehicle)
+    local part = vehicle:getPartById(DumpTruckConstants.PART_NAME)
+    if not part then
+        return 0
+    end
+    local container = part:getItemContainer()
+    if not container then
+        return 0
+    end
+    local remaining = 0
+    local items = container:getItems()
+    for i = 0, items:size() - 1 do
+        local item = items:get(i)
+        if item and DumpTruckConstants.POURABLE_BY_BAG[item:getFullType()] then
+            remaining = remaining + item:getCurrentUses()
+        end
+    end
+    return remaining
 end
 
 local function writeModelAngle(scriptPart, modelId, angle, oy, oz)
@@ -344,6 +365,8 @@ local function poseFor(vehicle)
             shift = 1,
             shiftTime = 0,
             bedCapacity = nil,
+            bedUses = nil,
+            nextFillPollMs = nil,
         }
         poseByVehicle[vehicle] = pose
     end
@@ -627,6 +650,7 @@ function DumpTruck_part.UpdateBedPose(dt)
             unloaded[#unloaded + 1] = vehicle
         else
             local moving = pose.angle ~= 0 or pose.target ~= 0
+            local parkedRest = pose.angle == 0 and pose.target == 0 and pose.restShown and pose.setId == nil
             if interpolate and moving then
                 if pose.angle ~= pose.target then
                     if pose.target < pose.angle then
@@ -637,7 +661,19 @@ function DumpTruck_part.UpdateBedPose(dt)
                 end
                 advanceGravelShift(pose, dt)
             end
-            applyShown(vehicle, pose, false)
+            if parkedRest then
+                local now = getTimestampMs()
+                if pose.nextFillPollMs == nil or now >= pose.nextFillPollMs then
+                    pose.nextFillPollMs = now + BED_FILL_POLL_MS
+                    local uses = pourableUses(vehicle)
+                    if pose.bedUses == nil or uses ~= pose.bedUses then
+                        applyShown(vehicle, pose, false)
+                        pose.bedUses = uses
+                    end
+                end
+            else
+                applyShown(vehicle, pose, false)
+            end
         end
     end
     for i = 1, #unloaded do
